@@ -32,7 +32,8 @@
             "70% faster API test creation",
             "Zero-config setup"
         ],
-        "github": "https://github.com/Nataraaj-Shanmugam/cURL-to-Code-convertor"
+        "github": "https://github.com/Nataraaj-Shanmugam/cURL-to-Code-Convertor-FrontEnd",
+        "demo": "https://curlcraftassured.vercel.app"
     },
     {
         "icon": "fas fa-magic",
