@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nataraaj Shanmugam · Sample 1: Scroll-driven 3D</title>
+<meta name="claude:search" content="Portfolio design sample 1 of 5 for a Lead SDET: Scroll-driven 3D. Light, bright blue page showing a ring of five panels that turns in 3D as you scroll through the five steps of how I work. Hero, one or two sections of real portfolio content, and contact.">
+<meta name="description" content="I build AI-enabled test engineering systems. Hands-on with Claude plugins, skills, agents and MCP. I take test systems from first idea to a clean handover.">
+<meta name="theme-color" content="#F3F8FF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F8FF;--bg2:#E2EFFF;--surface:#FFFFFF;--ink:#10233A;--ink2:#3D546E;--line:#CCE0F7;--acc:#0B60BE;--acc2:#094F9E;--soft:#D5E8FF;--mid:#3D92F2;--glow:#A6D0FB;--btn:#1670D6;--btn2:#0F62C0;--cyan:#1FB2E0;--sky:#7CC4FF;--font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--head:var(--font)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--acc2)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3,h4{margin:0;color:var(--ink);font-family:var(--head);letter-spacing:-.02em;line-height:1.12;font-weight:700}
+h2{font-size:clamp(30px,3.6vw,42px)}
+h3{font-size:22px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.kicker{font-size:15px;font-weight:600;color:var(--acc);margin:0 0 12px}
+.lede{font-size:19px;color:var(--ink2);max-width:62ch;margin-top:14px}
+.muted{color:var(--ink2)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--surface);padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .2s,transform .2s,box-shadow .2s,border-color .2s}
+.btn.pri{background:var(--mid);color:var(--ink);box-shadow:0 8px 20px -10px var(--mid)}
+.btn.pri:hover{background:color-mix(in srgb,var(--mid) 65%,var(--glow));color:var(--ink);transform:translateY(-1px)}
+.btn.sec{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.sec:hover{border-color:var(--mid);color:var(--ink);transform:translateY(-1px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-size:15px;padding:5px 12px;border-radius:99px;background:var(--bg2);color:var(--ink2)}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.2) blur(12px);-webkit-backdrop-filter:saturate(1.2) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:66px}
+.brand{font-family:var(--head);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav ul a{display:block;padding:9px 12px;border-radius:10px;font-size:15px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+.nav ul a:hover{background:var(--bg2);color:var(--ink)}
+@media(max-width:860px){.nav ul .opt{display:none}}
+@media(max-width:560px){.nav .wrap{min-height:58px}.nav ul a{padding:8px 8px;font-size:14px}.brand{font-size:15px}}
+/* career */
+.jobs{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:14px}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 32px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 28px}
+.job .yr{font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums}
+.job h3{font-size:20px}
+.job .co{color:var(--ink2);font-size:16px;margin-top:2px}
+.job p.d{margin-top:10px;color:var(--ink)}
+@media(max-width:700px){.job{grid-template-columns:1fr;padding:20px}}
+/* quotes */
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.quote{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:18px}
+.quote blockquote{margin:0;font-size:18px;line-height:1.6;color:var(--ink)}
+.quote figcaption{font-size:15px;color:var(--ink2)}
+.quote figcaption b{display:block;color:var(--ink);font-weight:600}
+@media(max-width:900px){.quotes{grid-template-columns:1fr}}
+/* writing */
+.posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.posts h3{font-size:18px;margin-bottom:10px}
+.posts ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.posts a{display:block;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15.5px;line-height:1.4;transition:border-color .2s,background .2s}
+.posts a:hover{border-color:var(--mid);background:var(--soft)}
+@media(max-width:1000px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.posts{grid-template-columns:1fr}}
+/* contact */
+.contact{background:var(--soft);border-radius:28px;padding:56px 48px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.contact .mail{font-size:clamp(16px,4.3vw,24px);font-weight:600;overflow-wrap:anywhere}
+.contact .acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:800px){.contact{grid-template-columns:1fr;padding:36px 24px}}
+footer{padding:40px 0 56px;color:var(--ink2);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:600px){section{padding:72px 0}.lede{font-size:18px}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+
+.btn.pri{background:var(--btn);color:#fff;box-shadow:0 12px 26px -14px var(--btn)}
+.btn.pri:hover{background:var(--btn2);color:#fff;transform:translateY(-1px)}
+.btn.sec:hover{border-color:var(--mid)}
+.snav{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.snav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{font-family:var(--head);font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.tag{font-size:14px;color:var(--ink2);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.snav .btn{min-height:42px;padding:8px 16px;font-size:15px}
+@media(max-width:640px){.tag{display:none}}
+.hero{padding:76px 0 72px;position:relative}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:52px;align-items:center}
+h1{font-size:clamp(38px,5vw,60px);line-height:1.06;letter-spacing:-.03em}
+.target{margin-top:20px;font-weight:600;color:var(--acc);display:inline-flex;gap:10px;align-items:center}
+.target::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px color-mix(in srgb,var(--cyan) 22%,transparent)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 40px -30px var(--btn)}
+.fact b{display:block;font-size:40px;font-family:var(--head);color:var(--btn);line-height:1;letter-spacing:-.02em}
+.fact span{display:block;margin-top:6px;color:var(--ink2);font-size:15px}
+.contact{background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--sky) 35%,var(--soft)))}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:40px}.hero{padding:56px 0}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.in,html.shot .rv{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+
+.story{padding:0}
+.track{height:520vh;position:relative}
+.pin{position:sticky;top:64px;height:calc(100vh - 64px);display:flex;align-items:center;overflow:hidden}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;width:100%}
+.stext h2{max-width:16ch}
+.rail{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rail button{font:600 15px var(--font);padding:9px 14px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.rail button.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.descs{position:relative;min-height:132px;margin-top:18px}
+.sd{position:absolute;inset:0 0 auto 0;font-size:18px;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;max-width:52ch}
+.sd.on{opacity:1;transform:none}
+.prog{height:6px;border-radius:9px;background:var(--bg2);overflow:hidden;max-width:420px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--btn));border-radius:9px}
+.hint{font-size:15px;color:var(--ink2);margin-top:10px}
+.stage{position:relative;height:min(560px,68vh);perspective:1200px;perspective-origin:50% 38%}
+.ring{position:absolute;left:50%;top:46%;width:0;height:0;transform-style:preserve-3d}
+.pnl{position:absolute;width:230px;height:290px;margin:-145px 0 0 -115px;border-radius:24px;padding:24px;display:flex;flex-direction:column;
+ background:linear-gradient(160deg,#fff 10%,var(--soft));border:1.5px solid var(--glow);box-shadow:0 30px 50px -30px var(--btn);
+ transform:rotateY(calc(var(--i)*72deg)) translateZ(var(--rad,250px));backface-visibility:hidden;transition:border-color .3s,box-shadow .3s}
+.pnl.on{border-color:var(--mid);box-shadow:0 34px 60px -28px var(--btn)}
+.pn{font-size:14px;font-weight:600;color:var(--acc)}
+.pnl h3{font-size:34px;margin-top:8px}
+.ps{margin-top:auto;font-size:16px;color:var(--ink2);line-height:1.4}
+.bars{display:flex;gap:6px;margin-top:14px}.bars i{height:8px;border-radius:9px;background:var(--glow);flex:1}
+.bars i:nth-child(2){background:var(--sky)}.bars i:nth-child(3){background:var(--mid);flex:.6}
+.floor{position:absolute;left:50%;top:76%;width:640px;height:640px;margin-left:-320px;border-radius:50%;
+ background:radial-gradient(circle,color-mix(in srgb,var(--mid) 30%,transparent) 0 2px,transparent 3px) 0 0/26px 26px,radial-gradient(closest-side,color-mix(in srgb,var(--sky) 40%,transparent),transparent);
+ transform:translateY(-50%) rotateX(78deg);-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent)}
+@media(max-width:900px){
+ .track{height:560vh}
+ .sgrid{grid-template-columns:1fr;gap:6px;align-content:center}
+ .stage{order:-1;height:36vh;min-height:250px;perspective:900px}
+ .pnl{width:150px;height:190px;margin:-95px 0 0 -75px;padding:16px;border-radius:18px;--rad:170px}
+ .pnl h3{font-size:24px}.ps{font-size:14px}.pn{font-size:13px}
+ .floor{width:420px;height:420px;margin-left:-210px}
+ .stext .lede,.stext .kicker{display:none}
+ .stext h2{font-size:26px}
+ .rail{margin-top:12px;gap:6px}.rail button{font-size:14px;padding:8px 11px}
+ .descs{min-height:150px;margin-top:10px}.sd{font-size:16px}
+ .hint{display:none}
+}
+@media(max-height:700px) and (min-width:901px){.stext .lede{display:none}}
+html.shot .track{height:auto}html.shot .pin{position:relative;height:auto;padding:60px 0}
+
+</style>
+
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="snav"><div class="wrap"><a class="brand" href="#top">Nataraaj Shanmugam</a><span class="tag">Sample 1 of 5 · Scroll-driven 3D</span><a class="btn sec" href="#contact">Contact</a></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap hgrid">
+<div class="htext"><p class="kicker">Lead SDET · Bengaluru, India</p><h1>I build AI-enabled test engineering systems.</h1>
+<p class="lede">Hands-on with Claude plugins, skills, agents and MCP. I take test systems from first idea to a clean handover.</p><p class="target">Open to AI SDET Architect roles</p>
+<div class="acts"><a class="btn pri" href="#contact">Get in touch</a><a class="btn sec" href="#story">How I work</a></div></div>
+<div class="hside"><div class="facts"><div class="fact"><b>11+</b><span>years in test automation</span></div><div class="fact"><b>4</b><span>Claude plugins</span></div><div class="fact"><b>12+</b><span>skills</span></div><div class="fact"><b>30+</b><span>agents</span></div></div></div></div></section>
+<section id="story" class="story"><div class="track"><div class="pin"><div class="wrap sgrid">
+<div class="stext"><p class="kicker">How I work</p><h2>From a blank page to a clean handover.</h2><p class="lede">I start the system, shape it, stabilize it and hand it over with clear documentation. Then I move to the next challenge.</p>
+<ol class="rail"><li><button type="button" data-i="0">Start</button></li><li><button type="button" data-i="1">Shape</button></li><li><button type="button" data-i="2">Stabilize</button></li><li><button type="button" data-i="3">Hand over</button></li><li><button type="button" data-i="4">Next</button></li></ol><div class="descs" aria-live="polite"><p class="sd" data-i="0">Building a QA function from scratch: strategy, hiring and tooling. Each tool here went from a first commit to the Chrome Web Store or production.</p><p class="sd" data-i="1">Architected a self-healing TDD framework and a Salesforce BDD framework. SpliceTap&#x27;s two-layer interception design.</p><p class="sd" data-i="2">Coverage from 40% to 95% and regression time down 61% on a 5M+ user platform. SpliceTap: 57 review findings and 26 more bugs fixed before release.</p><p class="sd" data-i="3">TestSnapper ships with developer, onboarding, test plan and release guides. Mentored 10+ engineers.</p><p class="sd" data-i="4">Now: AI-enabled test engineering with Claude.</p></div>
+<div class="prog" aria-hidden="true"><i></i></div><p class="hint">Scroll to turn the scene</p></div>
+<div class="stage" aria-hidden="true"><div class="ring"><div class="pnl" style="--i:0"><p class="pn">Step 1 of 5</p><h3>Start</h3><p class="ps">QA function from scratch</p><span class="bars"><i></i><i></i><i></i></span></div><div class="pnl" style="--i:1"><p class="pn">Step 2 of 5</p><h3>Shape</h3><p class="ps">Self-healing TDD framework</p><span class="bars"><i></i><i></i><i></i></span></div><div class="pnl" style="--i:2"><p class="pn">Step 3 of 5</p><h3>Stabilize</h3><p class="ps">Coverage from 40% to 95%</p><span class="bars"><i></i><i></i><i></i></span></div><div class="pnl" style="--i:3"><p class="pn">Step 4 of 5</p><h3>Hand over</h3><p class="ps">Mentored 10+ engineers</p><span class="bars"><i></i><i></i><i></i></span></div><div class="pnl" style="--i:4"><p class="pn">Step 5 of 5</p><h3>Next</h3><p class="ps">AI-enabled test engineering</p><span class="bars"><i></i><i></i><i></i></span></div></div><div class="floor"></div></div>
+</div></div></div></section>
+<section id="contact"><div class="wrap"><div class="contact"><div><p class="kicker">Contact</p><h2>Let&#x27;s talk.</h2><p class="lede">Recruiters and founders: the fastest way to reach me is email or LinkedIn.</p></div>
+<div><p class="mail"><a href="mailto:nataraajshanmugam08@gmail.com">nataraajshanmugam08@gmail.com</a></p><div class="acts" style="margin-top:18px"><a class="btn pri" href="https://www.linkedin.com/in/nataraajshanmugam-sdet" target="_blank" rel="noopener">LinkedIn</a><a class="btn sec" href="https://github.com/Nataraaj-Shanmugam" target="_blank" rel="noopener">GitHub</a></div></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Nataraaj Shanmugam · Bengaluru, India</span><span>Design preview: sample 1 of 5, Scroll-driven 3D</span></div></footer>
+<script>
+{
+
+{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));}
+
+
+const track=document.querySelector('.track'),ring=document.querySelector('.ring'),pnls=[...document.querySelectorAll('.pnl')],
+ bts=[...document.querySelectorAll('.rail button')],ds=[...document.querySelectorAll('.sd')],bar=document.querySelector('.prog i');
+const rm=matchMedia('(prefers-reduced-motion: reduce)');let cur=-1,raf=0;
+function prog(){const r=track.getBoundingClientRect(),span=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/(span||1)))}
+function draw(){raf=0;const p=prog(),idx=Math.round(p*4);const ang=rm.matches?-idx*72:-p*288;
+ ring.style.transform='rotateX(-9deg) rotateY('+ang+'deg)';
+ pnls.forEach((el,i)=>{const f=Math.cos((i*72+ang)*Math.PI/180);el.style.opacity=(0.18+0.82*Math.max(0,f)).toFixed(3)});
+ bar.style.width=(p*100).toFixed(1)+'%';
+ if(idx!==cur){cur=idx;[bts,ds,pnls].forEach(g=>g.forEach((el,i)=>el.classList.toggle('on',i===idx)))}}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
+addEventListener('resize',draw);
+bts.forEach((b,i)=>b.addEventListener('click',()=>{const r=track.getBoundingClientRect(),span=r.height-innerHeight;
+ scrollTo({top:scrollY+r.top+span*(i/4)+2,behavior:rm.matches?'auto':'smooth'})}));
+draw();
+
+}
+</script>
+</body>
+</html>
