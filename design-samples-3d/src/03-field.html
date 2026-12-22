@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Field portfolio sample</title>
+<meta name="claude:search" content="Portfolio website sample for a test automation architect. A 3D field of 2,184 pins, one for each end-to-end test, rises and falls to show risk, coverage and repair as you scroll. Tapping the field breaks tests and they heal, with a live pass count. Bright light blue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+{{font:archivo}}
+{{base}}
+html{scroll-padding-top:64px}
+:root{--f:archivo;--bg:#a6daFB;--ink:#2f353b;--btn:#fff;--deep:#86cbf8;--soft:#cbe9fc;--line:#5fb4ec;--acc:#45aaf0;--r:8px}
+h1,h2,.big{font-stretch:112%;font-weight:640;letter-spacing:-.035em}
+.nav{position:fixed;inset:0 0 auto;z-index:20;background:#a6dafbf2}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px;width:min(1360px,100% - 40px)}.nav b{margin-right:auto;font-weight:650;font-stretch:108%}.nav a{text-decoration:none;font-size:15.5px;font-weight:500}.nav a:not(.btn):hover{text-decoration:underline}.nav .btn{min-height:44px;font-weight:620}
+@media(max-width:800px){.nav a:not(.btn){display:none}}
+.fw{position:relative}.view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(#a6dafb 30%,#8fd0f9)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.over{position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}.over a,.over button{pointer-events:auto}
+.w{width:min(1360px,100% - 40px);margin-inline:auto}
+.hero{height:100vh;height:100svh;padding:clamp(96px,13vh,140px) 0 26px;display:flex;flex-direction:column;justify-content:space-between}
+.hero .top{display:grid;grid-template-columns:1.5fr 1fr;gap:24px 64px;align-items:end}
+.hero h1{font-size:clamp(39px,5.7vw,84px);line-height:.98;max-width:12ch}
+.hero .lede{font-size:clamp(16.5px,1.3vw,19px);line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn.alt{background:var(--soft)}
+.count{display:flex;align-items:center;justify-content:space-between;gap:12px 32px;background:#d6eefdf2;border-radius:12px;padding:12px 14px 12px 22px;flex-wrap:wrap}
+.count .n{font-size:clamp(26px,2.6vw,38px);font-weight:640;font-stretch:112%;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}.count .n small{font-size:16px;font-weight:500;font-stretch:100%;letter-spacing:0;margin-left:6px}
+.count p.s{margin-right:auto;font-size:15.5px;line-height:1.4}.count .btn{background:var(--acc)}
+.step{min-height:135vh;display:flex;align-items:center}.step>div{width:min(400px,33%)}.step h2{font-size:clamp(38px,4.4vw,66px);line-height:1}.step p{margin-top:16px;font-size:18px}
+.step .big{font-size:clamp(64px,8.6vw,136px);line-height:.88;font-variant-numeric:tabular-nums;margin:0 0 14px}.step .cap{font-size:15.5px;font-weight:600;margin:0 0 4px}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;font-weight:500;margin-top:18px}.key span{display:flex;align-items:center;gap:8px}.key i{width:15px;height:15px;border-radius:50%;background:var(--acc)}.key .o{background:#eef8ff}
+.tail{height:20vh}
+section{padding:clamp(72px,8.5vw,128px) 0}section h2{font-size:clamp(36px,5.2vw,80px);line-height:.98;max-width:15ch}.sub{font-size:19px;margin-top:20px;max-width:36em}
+h3{font-size:21px;font-weight:640;line-height:1.22;letter-spacing:-.015em}
+#offers{background:var(--deep)}.offers{margin-top:52px}.offers li{display:grid;grid-template-columns:1fr 1fr;gap:12px 48px;padding:28px 0;border-top:1px solid #4aa7e6}.offers h3{font-size:clamp(24px,2.7vw,40px);letter-spacing:-.03em;line-height:1.08;font-stretch:108%}.offers p{font-size:18px;max-width:34em;align-self:center}
+#work{background:#bfe5fc}
+.tool{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;margin-top:clamp(56px,7vw,104px)}.tool .shot{grid-column:1/9;background:var(--deep);border-radius:14px;padding:clamp(18px,3.4vw,48px) clamp(18px,3.4vw,48px) 0;overflow:hidden;aspect-ratio:16/10.4}.shot img{width:100%;border-radius:8px 8px 0 0;box-shadow:0 20px 50px #2f8cc947}.tool .body{grid-column:9/13;align-self:end}
+.tool:nth-of-type(3) .shot img{width:62%;margin-inline:auto}
+.tool h3{font-size:clamp(28px,2.7vw,40px);letter-spacing:-.03em;font-stretch:108%}.kind{font-weight:600;font-size:15px}.one{font-size:18.5px;font-weight:600;line-height:1.4;margin:10px 0}.tool ul{margin:12px 0 20px}.tool li{padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}.links{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:14.5px;margin-top:12px}.tool .btn.alt{background:#a6dafb}
+#career{background:var(--bg)}.career{margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr)}.career li{padding:0 24px 0 0;display:flex;flex-direction:column;gap:12px}.career li+li{border-left:1px solid var(--line);padding-left:24px}.yrs{font-size:clamp(22px,2vw,28px);font-weight:640;font-stretch:108%;letter-spacing:-.025em}.co{font-size:15.5px;margin-top:4px}.career li>p{font-size:16px;line-height:1.5}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;background:var(--soft);border-radius:14px}.skills div{padding:26px 24px}.skills dt{font-weight:640;margin-bottom:6px}.skills dd{font-size:16px;line-height:1.5}
+#words{background:#bfe5fc}.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:52px}.recs blockquote{font-size:clamp(20px,1.75vw,25px);line-height:1.35;font-weight:500;letter-spacing:-.012em}.recs figcaption{margin-top:20px;font-size:15.5px}.recs figcaption span{display:block}
+#contact{padding:0;position:relative;background:#a6dafb}#contact .view{position:relative;height:min(820px,100svh)}#contact .say{position:absolute;inset:0;z-index:2;pointer-events:none;padding:clamp(100px,13vh,140px) 0 20px;display:flex;flex-direction:column;justify-content:space-between}#contact .say a{pointer-events:auto}
+.foot{display:flex;gap:8px 24px;flex-wrap:wrap;background:#d6eefdf2;border-radius:12px;padding:14px 20px;font-size:15.5px}.foot span{margin-right:auto}
+@media(max-width:980px){.career,.skills{grid-template-columns:1fr 1fr;gap:36px 0}.career li:nth-child(3){border-left:0;padding-left:0}.skills{gap:0}.recs{grid-template-columns:1fr;gap:36px}.tool .shot,.tool .body{grid-column:1/-1}}
+@media(max-width:760px){body{font-size:16.5px}.hero{padding-top:84px;padding-bottom:16px}.hero .top{grid-template-columns:1fr;gap:14px}.hero .row{margin-top:14px}.hero h1{max-width:11ch}
+ .count{padding:12px 12px 12px 16px;flex-wrap:nowrap}.count .n small{display:block;margin:2px 0 0;font-size:14.5px}.count p.s{display:none}.count .btn{padding:0 16px}
+ .step{min-height:135vh;align-items:flex-start}.step>div{width:100%;position:sticky;background:#a6dafbf0;border-radius:16px;padding:20px 20px 22px}.step .big{font-size:84px;margin-bottom:8px}.step p{font-size:16.5px;margin-top:10px}.offers li{grid-template-columns:1fr}}
+@media(max-width:560px){.career,.skills{grid-template-columns:1fr}.career li,.career li+li{border-left:0;padding:0}.skills div{padding:18px 20px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><b>Nataraaj Shanmugam</b><a href="#how">How I work</a><a href="#system">Claude system</a><a href="#work">Tools</a><a href="#career">Career</a><a class="btn" href="#contact">Start a project</a></div></header>
+<main id="main">
+<div class="fw"><div class="view" id="viewA"><canvas class="gl" id="gl" role="img" aria-label="A field of 2,184 light blue pins, one for each test, with a wave of test runs passing through"></canvas><img class="poster" src="{{poster}}" alt="A field of light blue pins"></div>
+<div class="over">
+ <div class="hero w"><div class="top"><h1>Know what works before your users do.</h1><div><p class="lede">I’m Nataraaj, an SDET Architect. I build test systems that catch failures early and repair themselves. Each pin below is one of the 2,184 end-to-end tests I automated at Cognizant.</p><p class="row"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#work">See my tools</a></p></div></div>
+ <div class="count"><p class="n"><span id="n">2,184</span><small id="nl">of 2,184 tests passing</small></p><p class="s" id="s" role="status">Tap anywhere on the field to break some tests.</p><button class="btn" id="brk" type="button">Break some tests</button></div></div>
+ <div id="how">
+ <div class="step w" data-s="1"><div><h2>{{step:0.0}}</h2><p>{{step:0.1}}</p><p class="key"><span>The higher the pins, the more a failure there would hurt.</span></p></div></div>
+ <div class="step w" data-s="2"><div><h2>{{step:1.0}}</h2><p>{{step:1.1}}</p></div></div>
+ <div class="step w" data-s="3"><div><p class="big"><span id="cov">40</span>%</p><h2>{{step:2.0}}</h2><p>{{step:2.1}}</p><p class="key"><span><i></i>Covered</span><span><i class="o"></i>Not yet</span></p></div></div>
+ <div class="step w" data-s="4"><div><h2>{{step:3.0}}</h2><p>{{step:3.1}}</p></div></div>
+ </div>
+ <div id="system">
+ <div class="step w" data-s="5"><div><p class="big">4</p><h2>Claude plugins</h2><p>One system for test engineering across web, mobile and API, built entirely within the Claude ecosystem.</p></div></div>
+ <div class="step w" data-s="6"><div><p class="big">12+</p><h2>Skills</h2><p>Reusable know-how for test design, automation, repair and review, so good practice does not depend on who is on shift.</p></div></div>
+ <div class="step w" data-s="7"><div><p class="big">30+</p><h2>Agents</h2><p>They write test cases, build the automation, heal broken tests and review pull requests, using agent-browser and Appium MCP.</p><p style="font-size:15px">Used in my professional work, so it is described here at a general level. No internal code, prompts or data are shown.</p></div></div>
+ </div><div class="tail"></div>
+</div></div>
+<section id="offers"><div class="w"><h2>What I can build for you</h2>{{offers}}</div></section>
+<section id="work"><div class="w"><h2>Three tools you can try now</h2><p class="sub">I built each one from first commit to release. They are the quickest way to judge my work.</p>{{tools}}</div></section>
+<section id="career"><div class="w"><h2>11+ years in test engineering</h2>{{career}}{{skills}}</div></section>
+<section id="words"><div class="w"><h2>What colleagues say</h2>{{recs}}</div></section>
+<section id="contact"><div class="view" id="viewB"></div><div class="say"><div class="w"><h2>What would you like to stop worrying about?</h2><p class="sub">Tell me what breaks most often. I’ll reply with how I would approach it.</p><p class="row"><a class="btn" href="{{mailto}}">{{mail}}</a></p></div><div class="w foot"><span>Nataraaj Shanmugam, Bengaluru</span><a href="{{li}}" target="_blank" rel="noopener">LinkedIn</a><a href="{{gh}}" target="_blank" rel="noopener">GitHub</a></div></div></section>
+</main>
+{{three}}
+{{kit}}
+<script>
+{
+const {clamp,lerp,smooth,damp}=Kit,$=i=>document.getElementById(i),V=(x,y,z)=>new T.Vector3(x,y,z);
+const S=Kit.stage($('gl'),{fov:26,near:1,far:400,envI:.5});
+if(S){
+const {scene,camera,gl}=S;gl.localClippingEnabled=true;
+const COLS=52,ROWS=42,N=COLS*ROWS; // exactly 2,184
+scene.add(new T.HemisphereLight('#ffffff','#7cc6f5',.65));
+const sun=Kit.sun(scene,{x:-26,y:34,z:14,i:2.2,size:38,far:110,radius:4});sun.shadow.normalBias=.12;
+const cut=new T.Plane(V(0,1,0),0);
+// Domed pin, only 14 sides: 2,184 of them stay light enough for a phone
+const pinG=new T.LatheGeometry([[0,0],[.2,-.012],[.33,-.07],[.4,-.2],[.4,-4.2]].map(p=>new T.Vector2(...p)).reverse(),innerWidth<760?12:16);
+const pins=new T.InstancedMesh(pinG,new T.MeshStandardMaterial({color:'#ffffff',roughness:.46,clippingPlanes:[cut]}),N);pins.castShadow=pins.receiveShadow=true;pins.frustumCulled=false;pins.instanceMatrix.setUsage(T.DynamicDrawUsage);scene.add(pins);
+const M=pins.instanceMatrix.array;for(let i=0;i<N;i++){const m=i*16;M[m]=M[m+5]=M[m+10]=M[m+15]=1}
+pins.instanceColor=new T.InstancedBufferAttribute(new Float32Array(N*3),3);pins.instanceColor.setUsage(T.DynamicDrawUsage);const C=pins.instanceColor.array;
+const px=new Float32Array(N),pz=new Float32Array(N),h=new Float32Array(N),tone=new Float32Array(N),fail=new Float32Array(N),rnd=new Float32Array(N),rank=new Float32Array(N);
+let seed=7;const rand=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const order=[];for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const i=r*COLS+c;px[i]=c-(COLS-1)/2;pz[i]=r-(ROWS-1)/2;rnd[i]=rand();M[i*16+12]=px[i];M[i*16+14]=pz[i]}
+// Coverage fills outward from the risky areas found in step 1, with a slightly rough edge
+const hot=[[-12,-7,7],[9,4,8.5],[-4,14,5],[19,-13,5.5]],risk=i=>{let v=0;for(const [x,z,s] of hot)v+=Math.exp(-((px[i]-x)**2+(pz[i]-z)**2)/(2*s*s)*1.6);return Math.min(1,v)};
+for(let i=0;i<N;i++)order.push([i,-risk(i)+rnd[i]*.09]);order.sort((a,b)=>a[1]-b[1]);order.forEach(([i],k)=>rank[i]=k/N);
+const tray=Kit.box(COLS+2.6,1.5,ROWS+2.6,.7,Kit.mat('#d9effd',{roughness:.6}),5);tray.position.y=-.76;tray.castShadow=false;scene.add(tray);
+const fl=new T.Mesh(new T.PlaneGeometry(400,400),new T.ShadowMaterial({color:'#2f8fd0',opacity:.24}));fl.rotation.x=-Math.PI/2;fl.position.y=-1.5;fl.receiveShadow=true;scene.add(fl);
+const lo=new T.Color('#e2f3fe'),hi=new T.Color('#4db1f4'),top=new T.Color('#7ccbfb'),bad=new T.Color('#ffffff');
+
+// Block layouts for 4 plugins, 12 skills, 30 agents
+const block=(cx,cy)=>{const w=COLS/cx,d=ROWS/cy,g=cx>4?.62:.75;return i=>{const u=((px[i]+COLS/2)%w),v=((pz[i]+ROWS/2)%d);return u>g&&u<w-g&&v>g&&v<d-g}};
+const b4=block(2,2),b12=block(4,3),b30=block(6,5);
+let t=0,cov=.4,stage=0;
+const shape=[ // each returns [height, tone]
+ i=>{const w=Math.sin(px[i]*.16+pz[i]*.07-t*1.1)*.5+.5,x=((t*13)%(COLS+34))-COLS/2-10,d=px[i]+pz[i]*.18-x,run=Math.exp(-d*d/9);return[.9+w*w*2.1+run*1.3,.12+w*.75+run*.5]},
+ i=>{const r=risk(i);return[.35+r*r*5.4,r*1.1]},
+ i=>{const fx=Math.abs(((px[i]+COLS/2)%13)-.5)<1.1||px[i]>COLS/2-1.2,fz=Math.abs(((pz[i]+ROWS/2)%10.5)-.5)<1.1||pz[i]>ROWS/2-1.2,g=smooth(local,.12+(px[i]+COLS/2)/COLS*.45,.3+(px[i]+COLS/2)/COLS*.45);return fx||fz?[lerp(.35,2.5,g),lerp(0,.95,g)]:[.35+(1-g)*0,.06]},
+ i=>rank[i]<cov?[1.9+Math.sin(px[i]*.3+pz[i]*.2-t)*.12,.9]:[.32,0],
+ i=>[1.9,.82],
+ i=>b4(i)?[2.7,.95]:[.3,0],i=>b12(i)?[2.7,.95]:[.3,0],i=>b30(i)?[2.7,.95]:[.3,0]];
+let local=0,covShown=-1,passShown=-1,breakT=9;
+const fmt=n=>n.toLocaleString('en-US');
+function lay(dt,snap){let bad_n=0;const f=shape[stage],k=1-Math.exp(-7*dt);
+  for(let i=0;i<N;i++){let [y,c]=f(i);
+    if(fail[i]>0){fail[i]-=dt;bad_n++;y=.22;c=-1}
+    const d=snap?1:k*(.75+rnd[i]*.5);h[i]+=(y-h[i])*Math.min(1,d);tone[i]+=(c-tone[i])*Math.min(1,d*1.15);
+    M[i*16+13]=h[i];const q=tone[i],a=q<0?clamp(-q):0,s=clamp(q),j=i*3,e=clamp((q-.7)*1.6)*.35;
+    let r=lerp(lo.r,hi.r,s),g=lerp(lo.g,hi.g,s),b=lerp(lo.b,hi.b,s);r=lerp(r,top.r,e);g=lerp(g,top.g,e);b=lerp(b,top.b,e);C[j]=lerp(r,bad.r,a);C[j+1]=lerp(g,bad.g,a);C[j+2]=lerp(b,bad.b,a)}
+  pins.instanceMatrix.needsUpdate=true;pins.instanceColor.needsUpdate=true;
+  if(bad_n!==passShown){passShown=bad_n;$('n').textContent=fmt(N-bad_n);if(!bad_n&&breakT>2){$('s').textContent=touched?'All repaired. That is what a self-healing suite does.':'Tap anywhere on the field to break some tests.'}}
+  const cv=Math.round(cov*100);if(cv!==covShown){covShown=cv;$('cov').textContent=cv}}
+let touched=false;
+function hit(x,z,r=4.2){touched=true;breakT=0;for(let i=0;i<N;i++){const d=Math.hypot(px[i]-x,pz[i]-z);if(d<r+rnd[i]*.9)fail[i]=1.5+(r-d)*.42+rnd[i]*.5}$('s').textContent='Failures found. Repairing from the edge inwards.';S.wake()}
+const ray=new T.Raycaster(),pl=new T.Plane(V(0,1,0),-1.6),P=V();
+S.canvas.addEventListener('click',e=>{const r=S.canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);if(ray.ray.intersectPlane(pl,P)&&Math.abs(P.x)<COLS/2+2&&Math.abs(P.z)<ROWS/2+2)hit(P.x,P.z)});
+$('brk').onclick=()=>{const p=innerWidth<760;hit(lerp(-5,5,Math.random()),lerp(p?2:4,p?10:13,Math.random()),4.6)};
+
+// Camera: hero crops the field to the screen edges; steps show all of it beside the text (or above it on phones)
+const portrait=()=>S.w/S.h<.9;let closing=false,first=true;const cp=V(),ct=V(),A=V(),B=V();let sx=0,sy=0;
+const steps=[...document.querySelectorAll('.step')];
+function read(){if(closing){stage=0;return 0}let p=0;Kit.panels(steps,'div');const H=innerHeight;steps.forEach((e,i)=>{const r=e.getBoundingClientRect(),q=clamp((H*.72-r.top)/r.height);if(q>0){p=i+1;local=q}});stage=p;
+  if(p===3)cov=lerp(.4,.95,smooth(local,.28,.72));else if(p<3)cov=.4;return p}
+S.tick=(dt,time)=>{t=Kit.reduce?2.2:time;breakT+=dt;const p=read(),po=portrait();let ox=0,oy=0;
+  if(p===0){if(po){A.set(-9,27,62);B.set(0,8.6,0)}else{A.set(-15,21,66);B.set(0,8.6,0)}if(closing&&po)B.y=10}
+  else{const a=[0,-.5,-.36,-.2,.12,-.3,-.18,-.05][p]+(Kit.reduce?0:Math.sin(time*.15)*.05),e=[0,.62,.78,.85,.66,.8,.88,.95][p],d=po?160/Math.min(1,S.w/S.h*1.55):164*Math.max(1,1.55/(S.w/S.h)),E=po?Math.min(1.12,e+.22):e;A.set(Math.sin(a)*Math.cos(E)*d,Math.sin(E)*d,Math.cos(a)*Math.cos(E)*d);B.set(0,0,0);ox=po?0:.215;oy=po?-.15:.0}
+  if(first||Kit.reduce){cp.copy(A);ct.copy(B);sx=ox;sy=oy}else{const k=1-Math.exp(-3.2*dt);cp.lerp(A,k);ct.lerp(B,k);sx+=(ox-sx)*k;sy+=(oy-sy)*k}
+  camera.position.copy(cp);camera.lookAt(ct);camera.setViewOffset(S.w,S.h,-sx*S.w,-sy*S.h*-1*-1,S.w,S.h);
+  lay(dt,first||Kit.reduce);first=false};
+S.busy=()=>!Kit.reduce||breakT<6;
+S.start();
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on===closing)return;closing=on;first=true;(on?$('viewB'):$('viewA')).prepend(S.canvas);S.w=0;S.wake()},{rootMargin:'20% 0px'}).observe($('contact'));
+}
+}
+</script></body></html>

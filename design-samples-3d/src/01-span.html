@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Span portfolio sample</title>
+<meta name="claude:search" content="Portfolio website sample for a test automation architect. A 3D cable-stayed bridge over calm water builds itself as you scroll, and a button lets you cut a cable and watch it get repaired. Light blue sky, white structure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+{{font:public}}
+{{base}}
+:root{--f:public;--bg:#b4dcf8;--ink:#2f353b;--btn:#fff;--card:#dff1fd;--line:#8cc6ee;--sky1:#86c8f4;--sky2:#cbe8fb;--acc:#4fb0f0}
+.nav{position:fixed;z-index:20;inset:14px 0 auto;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.nav a,.nav nav{pointer-events:auto}
+.nav b{font-weight:650;font-size:17px}
+.nav .in{display:flex;gap:4px;align-items:center;background:#e6f4fee8;border-radius:14px;padding:5px 5px 5px 18px;width:100%;justify-content:space-between;box-shadow:0 6px 24px #3b94d02e}
+.nav nav{display:flex;align-items:center;gap:2px}
+.nav nav a{padding:10px 13px;text-decoration:none;font-size:15px;font-weight:500;border-radius:10px}
+.nav nav a:hover{background:#c7e5fa}.nav nav .btn{background:var(--acc);min-height:44px;font-weight:600;margin-left:6px}
+@media(max-width:800px){.nav nav a:not(.btn){display:none}}@media(max-width:380px){.nav b{font-size:15.5px}.nav .in{padding-left:14px}.nav nav .btn{padding:0 13px}}
+/* the bridge */
+.span{position:relative;background:linear-gradient(var(--sky1),var(--sky2) 62%)}
+.view{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(var(--sky1),#c3e4fa 60%)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(max-width:760px){.poster{top:42%;height:58%;object-position:62% 50%;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}}
+.over{position:relative;z-index:2;margin-top:-100vh;margin-top:-100lvh;pointer-events:none}
+.over a,.over button{pointer-events:auto}
+.hero{height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(104px,15vh,168px) 0 28px}
+.hero h1{font-size:clamp(42px,5.6vw,78px);font-weight:680;max-width:11.5ch;letter-spacing:-.035em;line-height:1.01}
+.hero .lede{font-size:clamp(17px,1.35vw,20px);max-width:29em;margin-top:20px;line-height:1.5}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn.alt{background:#ffffff70}.btn{box-shadow:0 5px 16px #2f8cc92b}
+.test{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;align-self:flex-end;background:#e6f4fef0;border-radius:16px;padding:10px 20px 10px 10px;box-shadow:0 8px 30px #3b94d033;max-width:100%}
+.test .btn{background:var(--acc);box-shadow:none}.test p{font-size:15px;line-height:1.4;width:17.5em;font-weight:500;min-height:2.8em;display:flex;align-items:center}
+.step{height:125vh;display:flex;align-items:center}
+.step.last{height:150vh;padding-bottom:25vh}
+.step .panel{width:min(410px,100%);background:#e6f4fef5;border-radius:22px;padding:30px 32px 32px;box-shadow:0 18px 50px #3b94d033}
+.step h2{font-size:clamp(32px,3.2vw,44px);font-weight:680}.step p{margin-top:12px}
+.step .bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:22px}.step .bar i{height:6px;border-radius:3px;background:#b3daf6}.step .bar i.on{background:var(--acc)}
+section{padding:clamp(72px,9vw,128px) 0}
+h2{font-size:clamp(32px,4vw,54px);font-weight:680;letter-spacing:-.03em}
+.sub{margin-top:16px;max-width:38em;font-size:18px}
+h3{font-size:21px;font-weight:650;letter-spacing:-.015em;line-height:1.25}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);margin-top:52px;border-top:2px solid var(--ink)}
+.offers li{padding:24px 28px 0 0}.offers li+li{padding-left:28px;border-left:1px solid var(--line)}.offers p{margin-top:10px}
+#work{background:#9bd1f6}
+.tool{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(56px,7vw,96px)}
+.tool:nth-of-type(even) .shot{order:2}
+.shot{background:#d3ebfc;border-radius:22px;padding:22px 22px 0;overflow:hidden;aspect-ratio:4/3.1}
+.shot img{border-radius:12px 12px 0 0;width:100%;box-shadow:0 14px 40px #2f8cc940}
+.tool h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.025em}.kind{font-weight:600;font-size:15px;margin-bottom:6px}.one{font-size:19px;font-weight:550;margin:12px 0;line-height:1.45}
+.tool ul{margin:14px 0 22px}.tool li{padding:9px 0;border-top:1px solid #6fb7e8;line-height:1.45}
+.links{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:14.5px;margin-top:12px}
+.jobs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}.jobs li{background:var(--card);border-radius:18px;padding:26px 24px 30px}.jobs p{margin-top:8px;line-height:1.5}
+.nums{display:flex;flex-wrap:wrap;gap:14px 48px;margin-top:34px}.nums b{font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.04em;font-weight:680;display:block}
+.fine{margin-top:28px;font-size:15px;max-width:44em}
+#career{background:#c6e5fa}
+.career{margin-top:44px}.career li{display:grid;grid-template-columns:150px 1.1fr 1.5fr;gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}.yrs{font-weight:600}.co{font-size:16px;margin-top:3px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}.skills dt{font-weight:650;margin-bottom:6px}.skills dd{line-height:1.55}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}.recs figure{background:var(--card);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:26px}.recs blockquote{font-size:18px;line-height:1.5}.recs span{display:block;font-size:15px}
+#contact{position:relative;padding:0;background:var(--sky1)}
+#contact .view{position:relative;height:min(860px,100vh)}
+#contact .say{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(104px,14vh,140px) 0 22px;pointer-events:none}
+#contact .say a{pointer-events:auto}#contact h2{max-width:12ch;font-size:clamp(40px,5.4vw,74px);line-height:1.02}
+.foot{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;background:#e6f4fee8;border-radius:14px;padding:12px 18px;align-items:center}.foot span{margin-right:auto}
+@media(max-width:900px){.offers,.recs{grid-template-columns:1fr}.offers li+li{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:24px}.jobs,.skills{grid-template-columns:1fr 1fr}.tool{grid-template-columns:1fr}.tool:nth-of-type(even) .shot{order:0}.career li{grid-template-columns:1fr}}
+@media(max-width:760px){body{font-size:16.5px}
+ .hero{padding-top:92px;padding-bottom:18px}.hero .lede{margin-top:14px;font-size:16.5px}.hero .row{margin-top:18px}
+ .test{align-self:stretch;flex-wrap:nowrap}.test p{width:auto;flex:1;font-size:14.5px}.test .btn{flex:none;padding:0 16px}
+ .step{align-items:flex-start}.step.last{padding-bottom:20vh}.step .panel{position:sticky;padding:22px 22px 24px}
+ .jobs{grid-template-columns:1fr}.jobs li{padding:20px 22px}.shot{padding:14px 14px 0;border-radius:18px}}
+@media(max-width:460px){.skills{grid-template-columns:1fr;gap:20px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><div class="in"><b>Nataraaj Shanmugam</b><nav aria-label="Main"><a href="#how">How I work</a><a href="#work">Tools</a><a href="#system">Claude system</a><a href="#career">Career</a><a class="btn" href="#contact">Start a project</a></nav></div></div></header>
+<main id="main">
+<div class="span" id="span">
+ <div class="view" id="viewA"><canvas class="gl" id="gl" role="img" aria-label="A white cable-stayed bridge over light blue water, with traffic crossing"></canvas><img class="poster" src="{{poster}}" alt="A white cable-stayed bridge over light blue water"></div>
+ <div class="over">
+  <div class="hero wrap">
+   <div><h1>Test systems that hold under load.</h1>
+   <p class="lede">I’m Nataraaj, an SDET Architect. I design, build and hand over test automation for product teams, working hands-on with Claude.</p>
+   <p class="row"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#work">See my tools</a></p></div>
+   <div class="test"><button class="btn" id="cut" type="button">Cut a cable</button><p id="status" role="status">See what happens when one part fails.</p></div>
+  </div>
+  <div id="how">
+  <div class="step wrap" data-s="1"><div class="panel"><div class="bar"><i class="on"></i><i></i><i></i><i></i></div><h2>{{step:0.0}}</h2><p>{{step:0.1}}</p></div></div>
+  <div class="step wrap" data-s="2"><div class="panel"><div class="bar"><i class="on"></i><i class="on"></i><i></i><i></i></div><h2>{{step:1.0}}</h2><p>{{step:1.1}}</p></div></div>
+  <div class="step wrap" data-s="3"><div class="panel"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><h2>{{step:2.0}}</h2><p>{{step:2.1}}</p></div></div>
+  <div class="step wrap last" data-s="4"><div class="panel"><div class="bar"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><h2>{{step:3.0}}</h2><p>{{step:3.1}}</p></div></div>
+  </div>
+ </div>
+</div>
+<section id="offers"><div class="wrap"><h2>What I can build for you</h2>{{offers}}</div></section>
+<section id="work"><div class="wrap"><h2>Three tools you can try now</h2><p class="sub">I built each one from first commit to release. They are the quickest way to judge my work.</p>{{tools}}</div></section>
+<section id="system"><div class="wrap"><h2>A Claude system for test engineering</h2><p class="sub">It does for a test suite what the repair crew does for the bridge: finds the weak part, fixes it, and has the fix checked before traffic resumes.</p>
+<div class="nums"><p><b>4</b>Claude plugins</p><p><b>12+</b>skills</p><p><b>30+</b>agents</p></div>{{jobs}}<p class="fine">I use this system in my professional work across web, mobile and API, so it is described here at a general level. No internal code, prompts or data are shown.</p></div></section>
+<section id="career"><div class="wrap"><h2>11+ years in test engineering</h2>{{career}}{{skills}}</div></section>
+<section id="words"><div class="wrap"><h2>What colleagues say</h2>{{recs}}</div></section>
+<section id="contact"><div class="view" id="viewB"></div><div class="say"><div class="wrap"><h2>What do you need to hold up?</h2><p class="sub">Tell me what breaks most often. I’ll reply with how I would approach it.</p><p class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:24px"><a class="btn" href="{{mailto}}">{{mail}}</a></p></div><div class="wrap foot"><span>Nataraaj Shanmugam, Bengaluru</span><a href="{{li}}" target="_blank" rel="noopener">LinkedIn</a><a href="{{gh}}" target="_blank" rel="noopener">GitHub</a></div></div></section>
+</main>
+{{three}}
+{{kit}}
+<script>
+{
+const {clamp,lerp,smooth,damp}=Kit,$=i=>document.getElementById(i);
+const phone=()=>innerWidth<760;
+const S=Kit.stage($('gl'),{fov:32,far:260,exposure:1.02,envI:.62});
+if(S){
+const {scene,camera}=S,V=(x,y,z)=>new T.Vector3(x,y,z);
+scene.fog=new T.Fog('#c3e4fa',55,190);
+scene.add(new T.HemisphereLight('#ffffff','#7cc3f0',.9));
+const sun=Kit.sun(scene,{x:-16,y:34,z:24,i:2.3,size:36,far:110});
+
+const white=Kit.mat('#f4f9fd',{roughness:.38}),pale=Kit.mat('#cfe8fa'),blue=Kit.mat('#5db6f0',{roughness:.35}),cableM=new T.MeshStandardMaterial({color:'#ffffff',roughness:.4}),landM=[ '#a6d5f5','#b7ddf7','#c3e4f9' ].map(c=>new T.MeshStandardMaterial({color:c,roughness:1}));
+
+// Dimensions
+const HALF=34,SEG=2,DY=4.6,DW=3.3,PX=13,TOP=21.5,NS=9,GAP=2;
+const bridge=new T.Group();scene.add(bridge);
+const parts=[]; // instanced meshes mirrored below the water line
+const inst=(geo,mat,n)=>{const m=new T.InstancedMesh(geo,mat,n);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.instanceMatrix.setUsage(T.DynamicDrawUsage);bridge.add(m);parts.push(m);return m};
+const O=new T.Object3D(),put=(m,i,p,s=[1,1,1],q)=>{O.position.copy(p);O.scale.set(...s);if(q)O.quaternion.copy(q);else O.quaternion.identity();O.updateMatrix();m.setMatrixAt(i,O.matrix)};
+
+// Deck: shallow box-girder profile, extruded per segment
+const prof=new T.Shape();[[-DW/2,.16],[-DW/2,.3],[DW/2,.3],[DW/2,.16],[DW*.27,-.34],[-DW*.27,-.34]].forEach((p,i)=>i?prof.lineTo(...p):prof.moveTo(...p));
+const segG=new T.ExtrudeGeometry(prof,{depth:SEG-.05,bevelEnabled:true,bevelSize:.03,bevelThickness:.02,bevelSegments:2});segG.translate(0,0,-SEG/2);segG.rotateY(Math.PI/2);
+const ND=HALF*2/SEG,deck=inst(segG,white,ND),rail=inst(new T.RoundedBoxGeometry(SEG-.05,.08,.08,2,.03),pale,ND*2),lane=inst(new T.BoxGeometry(SEG*.42,.012,.07),blue,ND);
+// Pylons: two tapered legs each, meeting at a slim head
+const legG=(()=>{const g=new T.RoundedBoxGeometry(1,1,1,3,.09),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)+.5,k=lerp(1.25,.72,t);p.setX(i,p.getX(i)*k);p.setZ(i,p.getZ(i)*k)}g.translate(0,.5,0);g.computeVertexNormals();return g})();
+const legs=inst(legG,white,4),head=inst(new T.RoundedBoxGeometry(.95,5.2,.95,4,.22),white,2),tie=inst(new T.RoundedBoxGeometry(.6,.5,5,3,.15),pale,2),foot=inst(new T.CylinderGeometry(2.5,2.9,1.5,40),pale,2),cap=inst(new T.CylinderGeometry(2.62,2.5,.25,40),white,2);
+const sideP=inst(new T.CylinderGeometry(.42,.5,DY-.3,24),white,4);
+// Stays
+const stays=[];for(const [pi,px] of [[0,-PX],[1,PX]])for(const dir of [-1,1])for(let i=0;i<NS;i++)for(const z of [-1,1])stays.push({pi,dir,i,z,a:V(px+dir*.3,TOP-1-(NS-1-i)*.5,z*.32),x:px+dir*(3.4+i*2.02),z0:z*(DW/2-.12),cut:0,mark:0,ang:0,vel:0,grow:1});
+const cable=inst(new T.CylinderGeometry(.045,.045,1,8),cableM,stays.length),anch=inst(new T.RoundedBoxGeometry(.3,.2,.2,2,.05),blue,stays.length);
+const cw=new T.Color('#ffffff'),cb=new T.Color('#2f9be6'),cc=new T.Color();stays.forEach((s,i)=>cable.setColorAt(i,cw));
+// Traffic
+const NC=14,carG=(()=>{const g=new T.RoundedBoxGeometry(1.5,.62,.8,5,.22);return g})(),cars=inst(carG,white,NC),glass=inst(new T.RoundedBoxGeometry(.86,.3,.7,4,.12),blue,NC);
+const car=[...Array(NC)].map((_,i)=>({lane:i%2?1:-1,x:-HALF+((i*4.9)%(HALF*2)),v:0,sp:3.2+((i*7)%5)*.12}));
+// Repair trolley: a slim gantry that straddles the deck
+const trolley=new T.Group();[[0,1.55,0,1.1,.26,DW+.9],[0,.75,DW/2+.32,.9,1.7,.2],[0,.75,-DW/2-.32,.9,1.7,.2]].forEach(([x,y,z,w,h,d])=>{const m=Kit.box(w,h,d,.1,blue);m.position.set(x,y,z);trolley.add(m)});
+const arm=Kit.cyl(.07,.07,1.3,white,16);arm.position.set(0,2.2,0);trolley.add(arm);const lampM=new T.MeshStandardMaterial({color:'#fff',emissive:'#ffffff',emissiveIntensity:.6});const lamp=new T.Mesh(new T.SphereGeometry(.17,20,14),lampM);lamp.position.y=2.9;trolley.add(lamp);bridge.add(trolley);
+
+// Mirror below the water line
+const mirror=new T.Group();mirror.scale.y=-1;scene.add(mirror);
+for(const m of parts){const c=new T.InstancedMesh(m.geometry,m.material,m.count);c.instanceMatrix=m.instanceMatrix;c.frustumCulled=false;mirror.add(c)}
+const tm=trolley.clone();tm.traverse(o=>{o.castShadow=false});mirror.add(tm);
+
+// Land: a few long, low hills, layered into the haze
+const hill=(x,z,w,h,d,m)=>{const g=new T.SphereGeometry(1,40,20,0,Math.PI*2,0,Math.PI/2);const o=new T.Mesh(g,landM[m]);o.position.set(x,-.05,z);o.scale.set(w,h,d);scene.add(o);const r=o.clone();r.scale.y=-h;r.position.y=.05;scene.add(r)};
+hill(-64,-6,32,6,18,0);hill(66,-8,34,7.5,20,0);hill(-46,-70,60,10,16,1);hill(40,-84,74,13,18,1);hill(-6,-120,130,16,18,2);hill(110,-70,60,17,20,2);
+
+// Water: translucent sheet, brighter towards the horizon, with slow glints
+const water=new T.Mesh(new T.PlaneGeometry(600,400,1,1),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},near:{value:new T.Color('#5fb8ef')},far:{value:new T.Color('#c3e4fa')},cam:{value:V(0,0,0)}},
+ vertexShader:'varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}',
+ fragmentShader:`uniform float t;uniform vec3 near,far,cam;varying vec3 w;
+ float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ void main(){float d=distance(w,cam);float k=smoothstep(30.,150.,d);vec2 p=w.xz*vec2(.42,1.9);float r=n(p+vec2(t*.16,t*.3))*.5+n(p*2.7-vec2(t*.3,-t*.2))*.5;
+ float fade=1.-smoothstep(25.,95.,d);vec3 c=mix(near,far,k);c=mix(c,vec3(.93,.98,1.),smoothstep(.6,.86,r)*.3*fade);float a=mix(.66,.9,k)+(r-.5)*.16*fade;
+ gl_FragColor=vec4(c,clamp(a,0.,1.));
+ #include <colorspace_fragment>
+ }`}));
+water.rotation.x=-Math.PI/2;water.position.set(0,.02,-60);water.renderOrder=2;scene.add(water);
+
+// ---- state ----
+let build=4,target=4,sag=0,sagV=0,sagX=0,job=null,flow=1,tx=-PX,camI=0,load=0,part=0;
+const say=t=>{$('status').textContent=t};
+const Q=new T.Quaternion(),up=V(0,1,0),A=V(),B=V(),D=V();
+const deckY=x=>DY+sag*Math.exp(-((x-sagX)**2)/26)-load*.16*(Math.cos(x*Math.PI/HALF*1.5)*.5+.5)*(Math.abs(x)<HALF-4?1:0);
+function lay(){
+  const p1=smooth(build,0,1),p2=clamp(build-1),p3=clamp(build-2),pyl=smooth(p2,0,.45),dk=clamp((p2-.4)/.6),st=clamp(p3/.72);
+  // foundations
+  [-PX,PX].forEach((x,i)=>{const y=lerp(-3,.35,smooth(p1,0,.7));put(foot,i,V(x,y,0));put(cap,i,V(x,y+.85,0));
+    const h=Math.max(.001,(TOP-3)*pyl);
+    [-1,1].forEach((z,k)=>{B.set(x,1.2,z*2.35);A.set(x,TOP-1.5,z*.32);D.copy(A).sub(B).normalize();Q.setFromUnitVectors(up,D);put(legs,i*2+k,B,[1,Math.max(.001,B.distanceTo(A)*pyl),1],Q)});
+    const hs=smooth(pyl,.85,1);put(head,i,V(x,TOP-1.6+(1-hs)*1.4,0),[hs||.001,hs||.001,hs||.001]);const ts=smooth(pyl,.3,.5);put(tie,i,V(x,DY-.62,0),[ts||.001,ts||.001,(ts||.001)*.98])});
+  [-HALF+3,-HALF+9,HALF-9,HALF-3].forEach((x,i)=>{const s=smooth(p1,.3+i*.08,.8+i*.05);put(sideP,i,V(x,(DY-.3)/2-(1-s)*5,0))});
+  // deck grows outward from both pylons, balanced on each side
+  for(let i=0;i<ND;i++){const x=-HALF+SEG*(i+.5),d=Math.abs(Math.abs(x)-PX)/(HALF-PX),s=smooth(dk,d*.8,d*.8+.2),y=deckY(x)+(1-s)*5,e=s<.01?.001:1;const slope=(deckY(x+.5)-deckY(x-.5));Q.setFromAxisAngle(D.set(0,0,1),Math.atan(slope));
+    put(deck,i,V(x,y,0),[e,e,e],Q);put(rail,i*2,V(x,y+.62,DW/2-.1),[e,e,e],Q);put(rail,i*2+1,V(x,y+.62,-DW/2+.1),[e,e,e],Q);put(lane,i,V(x,y+.315,0),[e,e,e],Q)}
+  // stays
+  stays.forEach((s,i)=>{const g=smooth(st,s.i/NS*.8,s.i/NS*.8+.2)*(s.cut?s.grow:1);A.copy(s.a);B.set(s.x,deckY(s.x)+.42,s.z0);
+    const free=s.cut&&s.hang>0;D.copy(B).sub(A);let L=D.length();
+    if(free){const a0=Math.atan2(D.x,-D.y),a=a0*s.ang;D.set(Math.sin(a),-Math.cos(a),0);L*=.42*s.hang}else L*=g;
+    D.normalize();Q.setFromUnitVectors(up,D);O.position.copy(A).addScaledVector(D,L/2);O.quaternion.copy(Q);const th=1+s.mark*1.6;O.scale.set(th,Math.max(L,.001),th);O.updateMatrix();cable.setMatrixAt(i,O.matrix);
+    put(anch,i,B,g>.98||s.cut?[1,1,1]:[.001,.001,.001])});
+  // traffic
+  car.forEach((c,i)=>{const s=c.show??1,y=deckY(c.x)+.72;put(cars,i,V(c.x,y,c.lane*.78),[s,s,s]);put(glass,i,V(c.x-.02*c.lane,y+.3,c.lane*.78),[s,s,s])});
+  trolley.position.set(tx,deckY(tx)+.1,0);const v=smooth(clamp(build-3),0,.5);trolley.scale.setScalar(v||.001);tm.position.copy(trolley.position);tm.scale.copy(trolley.scale);
+  for(const m of parts)m.instanceMatrix.needsUpdate=true;
+}
+// Break and repair: the same order as healing a broken test
+function cut(){if(job||build<3.98)return;const near=stays.filter(s=>s.z>0&&s.i>3&&s.i<8&&(phone()?s.x>0:s.x>-PX&&s.x<PX));const s=near[Math.random()*near.length|0];Object.assign(s,{cut:1,mark:1,ang:1,vel:0,hang:1,grow:0});job={s,t:0,k:0};sagX=s.x;say('Cable failed. Traffic is held.');$('cut').disabled=true;S.wake()}
+$('cut').onclick=()=>{if(build<3.98){scrollTo({top:0});}cut()};
+function heal(dt){const j=job,s=j.s;j.t+=dt;
+  if(Kit.reduce){s.cut=0;s.mark=0;s.grow=1;job=null;$('cut').disabled=false;say('Found, repaired, reviewed. Traffic is moving again.');return}
+  if(s.hang>0){s.vel+=(-s.ang*7-s.vel*.9)*dt;s.ang+=s.vel*dt}
+  sagV+=((j.k<3?-.75:0)-sag)*38*dt-sagV*4.6*dt;sag+=sagV*dt;
+  if(j.k===0&&j.t>1.1){j.k=1;say('The agent has found the break and is on its way.')}
+  if(j.k===1){const d=s.x-tx;tx+=clamp(d*2.4,-11,11)*dt;if(Math.abs(d)<.12){j.k=2;j.t=0;say('Fitting a new cable.')}}
+  if(j.k===2){s.hang=Math.max(0,1-j.t*2.2);if(!s.hang)s.grow=smooth(j.t,.5,2);if(j.t>2.1){j.k=3;j.t=0;say('Load is back on. The repair is being reviewed.')}}
+  if(j.k===3&&j.t>1.7){j.k=4;j.t=0;s.cut=0;say('Repaired and reviewed. A broken test heals the same way.')}
+  if(j.k===4&&j.t>.6){job=null;sagV=0;$('cut').disabled=false;$('cut').textContent='Cut another'}}
+function drive(dt){stays.forEach((s,i)=>{if(!s.mark)return;if(!s.cut)s.mark=s.mark<.02?0:damp(s.mark,0,.9,dt);cable.setColorAt(i,cc.copy(cw).lerp(cb,s.mark));cable.instanceColor.needsUpdate=true});flow=damp(flow,job&&job.k<4?0:1,job?2.6:1.2,dt);const f=smooth(clamp(build-3),.2,.8);
+  car.forEach((c,i)=>{const heavy=load>.02;c.x+=c.lane*-1*c.sp*flow*dt*(1-load*.85);if(c.x>HALF+1)c.x=-HALF-1;if(c.x<-HALF-1)c.x=HALF+1;const e=smooth(HALF+1-Math.abs(c.x),0,2.2);c.show=Math.max(e*Math.max(f,load),.001)})}
+
+// ---- camera: one framing per stage, separate set for portrait screens ----
+const wide=[[V(47,6.6,35),V(-17,12.2,0)],[V(-20,9,38),V(-3,3.2,0)],[V(-36,14,42),V(-7,8.5,0)],[V(-14,10.5,33),V(-6,8,0)],[V(-41,8,27),V(-4,8,0)],[V(50,7,37),V(-24,13,0)]];
+const tall=[[V(52,9,60),V(5.5,21.6,0)],[V(-34,17,64),V(-10,-1,0)],[V(-44,20,72),V(-8,1,0)],[V(-38,17,64),V(-9,2,0)],[V(-62,13,50),V(-9,2,0)],[V(52,9,62),V(4,21,0)]];
+const cp=V(),ct=V();let first=true,closing=false;
+function goal(){const v=S.w/S.h<.85?tall:wide;if(closing){A.copy(v[5][0]);B.copy(v[5][1]);return}
+  const i=Math.min(3,Math.floor(camI)),f=smooth(camI-i,.12,.88);A.copy(v[i][0]).lerp(v[i+1][0],f);B.copy(v[i][1]).lerp(v[i+1][1],f)}
+const steps=[...document.querySelectorAll('.step')];
+function read(){ // stage 0 = finished bridge in the hero; steps 1..4 rebuild it
+  if(closing){target=4;camI=0;return}
+  const h=innerHeight;let p=0;Kit.panels(steps,'.panel');steps.forEach((e,i)=>{const r=e.getBoundingClientRect();p+=clamp((h-r.top)/r.height)});camI=Math.min(4,p);
+  target=p<.02?4:p<.25?lerp(4,0,p/.25):clamp(p<1?(p-.25)/.75:p,0,4)}
+S.onSize=()=>{camera.fov=S.w/S.h<.85?36:32;first=true};
+S.tick=(dt,t)=>{read();
+  if(first||Kit.reduce)build=target;else build=damp(build,target,7,dt);if(Math.abs(build-target)<.0015)build=target;
+  load=damp(load,!closing&&camI>2.55&&camI<3.6?1:0,2.5,dt);
+  if(job)heal(dt);else if(!Kit.reduce){const home=-PX+3;tx=damp(tx,home,1,dt);sag=damp(sag,0,5,dt)}
+  if(!Kit.reduce)drive(dt);
+  goal();if(first||Kit.reduce){cp.copy(A);ct.copy(B);first=false}else{const k=1-Math.exp(-5*dt);cp.lerp(A,k);ct.lerp(B,k)}
+  camera.position.copy(cp);if(!Kit.reduce){camera.position.x+=Math.sin(t*.12)*.8;camera.position.y+=Math.sin(t*.17)*.25}camera.lookAt(ct);
+  water.material.uniforms.t.value=Kit.reduce?3:t;water.material.uniforms.cam.value.copy(camera.position);lay()};
+S.busy=()=>!Kit.reduce||build!==target;
+drive(.001);S.start();
+// The same canvas closes the page, so only one scene is ever running
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on===closing)return;closing=on;first=true;(on?$('viewB'):$('viewA')).prepend(S.canvas);S.w=0;S.wake()},{rootMargin:'20% 0px'}).observe($('contact'));
+if(new URLSearchParams(location.search).has('debug'))window.S=S,window.cams={wide,tall},window.refr=()=>{first=true;S.wake()};
+}
+}
+</script></body></html>

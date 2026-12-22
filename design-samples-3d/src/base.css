@@ -1,0 +1,17 @@
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--f),system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.022em;line-height:1.08}p{text-wrap:pretty}
+.btn,.nav b{white-space:nowrap}
+img,canvas{display:block;max-width:100%}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r,12px);background:var(--btn);color:var(--btn-ink,var(--ink));font-weight:600;text-decoration:none;border:0;transition:transform .18s,box-shadow .18s,background .18s}
+@media(hover:hover){.btn:hover{transform:translateY(-2px)}}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:#fff;padding:10px 14px}
+.poster{display:none}.no3d .poster{display:block}.no3d canvas.gl{display:none}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+a[href^="https://www.linkedin.com"],a[href="https://github.com/Nataraaj-Shanmugam"]{display:inline-block;padding:9px 0}
+.no3d .test,.no3d .count,.no3d .ctl{display:none}

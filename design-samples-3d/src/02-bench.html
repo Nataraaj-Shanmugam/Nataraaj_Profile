@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bench portfolio sample</title>
+<meta name="claude:search" content="Portfolio website sample for a test automation architect. Three software tools are shown as working 3D machines on stands: a recorder that prints test steps, a press that turns a cURL command into code, and a signal switch. A fourth stand is empty for the client's own tool. Light blue product-studio look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+{{font:geist}}
+{{font:geistmono}}
+{{base}}
+html{scroll-padding-top:67px}
+:root{--f:geist;--bg:#a9d8f8;--ink:#48515a;--btn:#fff;--soft:#c9e7fb;--line:#79bfee;--r:999px}
+body{font-size:17px}
+h1,h2{font-weight:600;letter-spacing:-.045em}
+.nav{position:sticky;top:0;z-index:20;background:#a9d8f8f2}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.nav b{font-weight:600}.nav nav{display:flex;align-items:center;gap:26px}.nav nav a{font-size:15.5px;text-decoration:none}.nav nav a:not(.btn):hover{text-decoration:underline}.nav .btn{min-height:44px;padding:0 20px}
+@media(max-width:760px){.nav nav a:not(.btn){display:none}}
+.btn.alt{background:var(--soft)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.stage{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.stage:active{cursor:grabbing}
+.stage canvas{width:100%;height:100%}
+.poster{width:100%;height:100%;object-fit:cover}
+.hero{text-align:center;padding-top:clamp(28px,5vh,60px);background:linear-gradient(#a9d8f8,#8ccaf5);height:calc(100svh - 68px);min-height:640px;display:flex;flex-direction:column}
+.hero h1{font-size:clamp(42px,6.4vw,88px);line-height:.98;max-width:13ch;margin-inline:auto}
+.hero .lede{margin:20px auto 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.5}
+.hero .row{justify-content:center;margin-top:24px}
+.hero .stage{flex:1;min-height:0;margin-top:4px}
+.mach{padding:clamp(40px,6vw,88px) 0}
+.mach .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;width:min(1320px,100% - 40px)}
+.mach .stage{height:clamp(420px,52vw,680px)}
+.mach.flip .wrap{grid-template-columns:1fr 1.35fr}.mach.flip .stage{order:2}
+.mach h2{font-size:clamp(38px,4.6vw,66px);line-height:1}.mach .kind{font-weight:500}.mach .one{font-size:clamp(20px,1.8vw,24px);line-height:1.4;margin:16px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.mach ul{margin:18px 0 26px;display:grid;gap:8px}.mach li{padding-left:26px;position:relative;line-height:1.45}.mach li:before{content:"";position:absolute;left:2px;top:.42em;width:11px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.note{font-size:15px;margin-top:14px}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:22px 0 0}.ctl p{font-size:15px;line-height:1.4;flex:1;min-width:15em;min-height:2.8em;display:flex;align-items:center}
+.seg{display:flex;background:#ffffff59;border-radius:999px;padding:4px;width:max-content;max-width:100%}.seg button{border:0;background:none;min-height:44px;padding:0 17px;border-radius:999px;font-weight:500}.seg button[aria-pressed=true]{background:#fff;font-weight:600}
+.real{margin-top:26px}.real summary{cursor:pointer;font-weight:500;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:.2em;list-style:none}.real summary::-webkit-details-marker{display:none}.real img{border-radius:14px;margin-top:8px;width:100%}
+#testsnapper{background:#8ccaf5}#curlcraft{background:#b9e2fa}#splicetap{background:#98d3f3}
+section.p{padding:clamp(72px,9vw,132px) 0}
+section.p h2{font-size:clamp(36px,4.8vw,68px);line-height:1;max-width:16ch}.sub{font-size:19px;max-width:36em;margin-top:18px}
+#system{background:#c4e6fb}
+.sys{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,96px);margin-top:52px}
+.nums p{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding:16px 0;font-size:20px}.nums b{font-size:clamp(56px,7vw,100px);line-height:.95;font-weight:600;letter-spacing:-.06em;min-width:2.1em}
+.jobs li{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:1fr 1.2fr;gap:20px}h3{font-size:20px;font-weight:600;letter-spacing:-.02em;line-height:1.3}.fine{font-size:15px;margin-top:34px;max-width:46em}
+#offers{background:#a9d8f8}.offers{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.offers li{background:var(--soft);border-radius:28px;padding:32px 30px 40px}.offers h3{font-size:25px;line-height:1.18;letter-spacing:-.03em;margin-bottom:14px}
+#career{background:#b9e2fa}
+.career{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px}.career li{border-top:3px solid var(--ink);padding-top:16px;display:grid;gap:12px;align-content:start}.yrs{font-weight:500}.co{font-size:15.5px}.career li>p{font-size:16px;line-height:1.5}
+.skills{margin-top:72px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}.skills div{display:grid;grid-template-columns:150px 1fr;gap:16px;border-top:1px solid var(--line);padding:16px 0}.skills dt{font-weight:600}
+#words{background:#98d3f3}.recs{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 72px;margin-top:48px}.recs figure:first-child{grid-row:span 2}.recs figure:first-child blockquote{font-size:clamp(28px,3.2vw,44px);line-height:1.18;letter-spacing:-.035em;font-weight:500}.recs blockquote{font-size:19px;line-height:1.45}.recs figcaption{margin-top:16px}.recs b{font-weight:600}.recs span{display:block;font-size:15.5px}
+#contact{background:linear-gradient(#a9d8f8,#8ccaf5);text-align:center;padding-top:clamp(64px,9vw,120px)}#contact h2{font-size:clamp(42px,6.4vw,88px);line-height:.98;max-width:12ch;margin-inline:auto}#contact .sub{margin-inline:auto}#contact .row{justify-content:center;margin-top:26px}#contact .stage{height:clamp(320px,38vw,480px)}
+footer{background:#8ccaf5;padding:22px 0;font-size:15.5px}footer .wrap{display:flex;gap:8px 24px;flex-wrap:wrap}footer span{margin-right:auto}
+@media(max-width:980px){.career{grid-template-columns:1fr 1fr}.offers,.sys,.recs,.skills{grid-template-columns:1fr}.recs figure:first-child{grid-row:auto}}
+@media(max-width:860px){.mach .wrap,.mach.flip .wrap{grid-template-columns:1fr}.mach.flip .stage{order:0}.mach{padding:20px 0 56px}.mach .stage{height:min(92vw,560px);margin-inline:-20px}}
+@media(max-width:560px){body{font-size:16.5px}.career{grid-template-columns:1fr}.jobs li{grid-template-columns:1fr;gap:4px}.skills div{grid-template-columns:1fr;gap:2px}.hero{min-height:600px}.hero .lede{margin-top:14px;line-height:1.45}.hero .row{margin-top:18px}.seg button{padding:0 14px}}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap"><b>Nataraaj Shanmugam</b><nav aria-label="Main"><a href="#testsnapper">Tools</a><a href="#system">Claude system</a><a href="#offers">Services</a><a href="#career">Career</a><a class="btn" href="#contact">Start a project</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><h1>Testing tools you can pick up and use.</h1><p class="lede">I’m Nataraaj, an SDET Architect. These three are mine, and they work. The empty stand is for yours.</p><p class="row"><a class="btn" href="#contact">Start a project</a><a class="btn alt" href="#testsnapper">Try the tools</a></p></div>
+<div class="stage" data-v="all" role="img" aria-label="Three small machines on stands, and one empty stand"><canvas class="gl"></canvas><img class="poster" src="{{poster}}" alt=""></div></section>
+<section class="mach" id="testsnapper"><div class="wrap"><div class="stage" data-v="0" role="img" aria-label="A recorder that prints a sheet of numbered test steps"><canvas class="gl"></canvas><img class="poster" src="{{img:ts-review}}" alt=""></div><div>
+<p class="kind">Chrome extension</p><h2>TestSnapper</h2><p class="one">Record a UI test once. Get step-by-step documentation with screenshots.</p>
+<div class="ctl"><button class="btn" id="rec" type="button">Press record</button><p id="recS" role="status">Watch one sign-in become a written test.</p></div>
+<ul><li>Passwords, card numbers and personal details are masked before saving.</li><li>No servers, no account, no analytics.</li><li>Exports to Word, PDF, CSV, JSON or Markdown.</li></ul>
+<p class="row"><a class="btn" href="https://chromewebstore.google.com/detail/testsnapper/bmfadpkojaocmadfomifleaghfnipala" target="_blank" rel="noopener">Add to Chrome</a><a class="btn alt" href="{{gh}}/TestSnapper" target="_blank" rel="noopener">GitHub</a></p>
+<details class="real"><summary>See the real screen</summary><img src="{{img:ts-review}}" alt="TestSnapper review page listing recorded steps with Pass and Fail marks"></details></div></div></section>
+<section class="mach flip" id="curlcraft"><div class="wrap"><div class="stage" data-v="1" role="img" aria-label="A press that takes in a cURL command card and returns a Java test card"><canvas class="gl"></canvas><img class="poster" src="{{img:cc-editor}}" alt=""></div><div>
+<p class="kind">Web app</p><h2>cURLCraft Assured</h2><p class="one">Paste a cURL command. Get REST Assured and TestNG test code.</p>
+<div class="ctl"><button class="btn" id="press" type="button">Feed a command</button><p id="pressS" role="status">One request goes in, one test class comes out.</p></div>
+<ul><li>Reads headers, parameters, JSON, XML and form bodies, auth and cookies.</li><li>Edit the request visually before generating, with undo and redo.</li><li>Writes the test class, Lombok POJOs and a pom.xml.</li></ul>
+<p class="row"><a class="btn" href="https://curlcraftassured.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn alt" href="{{gh}}/cURL-to-Code-Convertor-FrontEnd" target="_blank" rel="noopener">GitHub</a></p><p class="note">The backend sleeps when idle, so the first request can take a few minutes.</p>
+<details class="real"><summary>See the real screen</summary><img src="{{img:cc-editor}}" alt="cURLCraft Assured request editor with headers, cookies and body sections"></details></div></div></section>
+<section class="mach" id="splicetap"><div class="wrap"><div class="stage" data-v="2" role="img" aria-label="A switch on the line between an app and an API"><canvas class="gl"></canvas><img class="poster" src="{{img:st-popup}}" alt=""></div><div>
+<p class="kind">Chrome extension</p><h2>SpliceTap</h2><p class="one">Sit between your app and its API, and decide what comes back.</p>
+<div class="ctl"><div class="seg" id="seg" role="group" aria-label="Rule"><button type="button" aria-pressed="true">Pass</button><button type="button" aria-pressed="false">Mock</button><button type="button" aria-pressed="false">Block</button><button type="button" aria-pressed="false">Delay</button></div><p id="segS" role="status">Requests reach the API and answers come back as normal.</p></div>
+<ul><li>Six rule types, with no proxy and no backend changes.</li><li>Capture a real response and turn it into a mock.</li><li>Rules and logs stay on your device.</li></ul>
+<p class="row"><a class="btn" href="https://chromewebstore.google.com/detail/splicetap/fmchagcoihkdmocbfjfijlenagahogdg" target="_blank" rel="noopener">Add to Chrome</a><a class="btn alt" href="{{gh}}/SpliceTap" target="_blank" rel="noopener">GitHub</a></p>
+<details class="real"><summary>See the real screen</summary><img src="{{img:st-popup}}" alt="SpliceTap popup with six rules for mocking, delaying, blocking and redirecting API calls"></details></div></div></section>
+<section class="p" id="system"><div class="wrap"><h2>Behind the bench, a Claude system</h2><p class="sub">Plugins, skills and agents for test engineering, across web, mobile and API. All built within the Claude ecosystem.</p><div class="sys"><div class="nums"><p><b>4</b>plugins</p><p><b>12+</b>skills</p><p><b>30+</b>agents</p></div>{{jobs}}</div><p class="fine">I use this system in my professional work, so it is described here at a general level. No internal code, prompts or data are shown.</p></div></section>
+<section class="p" id="offers"><div class="wrap"><h2>What I can build for you</h2>{{offers}}</div></section>
+<section class="p" id="career"><div class="wrap"><h2>11+ years in test engineering</h2>{{career}}{{skills}}</div></section>
+<section class="p" id="words"><div class="wrap"><h2>What colleagues say</h2>{{recs}}</div></section>
+<section id="contact"><div class="wrap"><h2>This stand is yours.</h2><p class="sub">Tell me what your team keeps doing by hand. I’ll reply with what I would build.</p><p class="row"><a class="btn" href="{{mailto}}">{{mail}}</a></p></div><div class="stage" data-v="3" role="img" aria-label="An empty stand"><canvas class="gl"></canvas><img class="poster" src="data:," alt=""></div></section>
+</main>
+<footer><div class="wrap"><span>Nataraaj Shanmugam, Bengaluru</span><a href="{{li}}" target="_blank" rel="noopener">LinkedIn</a><a href="{{gh}}" target="_blank" rel="noopener">GitHub</a></div></footer>
+{{three}}
+{{kit}}
+<script>
+{
+const {clamp,lerp,smooth,damp}=Kit,$=i=>document.getElementById(i),V=(x,y,z)=>new T.Vector3(x,y,z);
+// One hidden WebGL canvas renders every stage; each stage shows a 2D copy, so any number can be on screen.
+const glc=document.createElement('canvas');let gl=null;
+try{gl=new T.WebGLRenderer({canvas:glc,antialias:true,alpha:true})}catch(e){document.documentElement.classList.add('no3d')}
+if(gl){
+glc.addEventListener('webglcontextlost',()=>document.documentElement.classList.add('no3d'));
+gl.toneMapping=T.NeutralToneMapping;gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;gl.autoClear=false;
+const scene=new T.Scene();scene.environment=Kit.studio(gl);scene.environmentIntensity=.72;
+scene.add(new T.HemisphereLight('#ffffff','#8fd0f7',.5));
+const sun=Kit.sun(scene,{x:-7,y:13,z:9,i:1.75,size:12,radius:7,far:50});
+
+// Material family: one shell, one trim, one control colour
+const shell=Kit.mat('#7fc6f4',{roughness:.5,clearcoat:.2}),trim=Kit.mat('#f1f8fd',{roughness:.42}),ctrl=Kit.mat('#37a3ec',{roughness:.3,clearcoat:.7,clearcoatRoughness:.2}),plinthM=Kit.mat('#d3ebfb',{roughness:.6,clearcoat:.1}),slotM=new T.MeshStandardMaterial({color:'#4f9fd6',roughness:.9}),glass=new T.MeshPhysicalMaterial({color:'#e8f6ff',roughness:.08,transparent:true,opacity:.34,clearcoat:1,depthWrite:false});
+const INK='#48515a',mono='geistmono, ui-monospace, monospace',sans='geist, system-ui, sans-serif';
+const label=(w,h,draw,W=512)=>{const t=Kit.tex(W,Math.round(W*h/w),draw),m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true,toneMapped:false}));m.receiveShadow=true;m.tex=t;return m};
+const floor=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({color:'#2f8fd0',opacity:.3}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const stand=()=>{const g=new T.Group();const a=Kit.box(5,.4,3.6,.2,plinthM);a.position.y=.2;const b=Kit.box(4.74,.06,3.34,.03,trim);b.position.y=.42;g.add(a,b);scene.add(g);const spin=new T.Group();spin.position.y=.45;g.add(spin);g.spin=spin;return g};
+const G=[stand(),stand(),stand(),stand()];
+const add=(g,...m)=>{g.add(...m);return m[0]},at=(m,x,y,z)=>{m.position.set(x,y,z);return m};
+
+// ---- 1. Recorder ----
+const R=G[0].spin;
+const rb=add(R,Kit.wedge(3.5,.5,1.62,2.3,.22,shell)),rs=rb.slope;
+add(rs,at(Kit.box(3.16,.06,2.12,.03,trim),0,.0,.0));
+add(rb,at(Kit.box(2.94,.05,.14,.02,slotM),0,1.6,-1.02));
+const lay=(m,x,y,z)=>{m.rotation.x=-Math.PI/2;return at(m,x,y,z)};
+add(rs,at(Kit.cyl(.6,.62,.1,shell),.88,.05,.12));const btn=add(rs,at(Kit.cyl(.47,.48,.2,ctrl),.88,.12,.12));
+let recN=0;const scr=add(rs,lay(label(1.56,1.5,(x,w,h)=>{x.fillStyle='#c6e6fb';x.beginPath();x.roundRect(0,0,w,h,40);x.fill();x.fillStyle=INK;x.font='600 48px '+sans;x.fillText(recN?recN<6?'Recording':'Done':'Ready',46,96);x.font='600 230px '+sans;x.fillText(String(Math.min(recN,5)),38,326);x.font='500 48px '+sans;x.fillText(recN===1?'step':'steps',196,322);x.fillStyle='#37a3ec';for(let i=0;i<5;i++){x.globalAlpha=i<recN?1:.28;x.beginPath();x.roundRect(46+i*86,394,72,18,9);x.fill()}x.globalAlpha=1}),-.68,.036,.12));
+const stepsT=[['Navigate to /sign-in',''],['Type “qa_lead” in Username',''],['Type “••••••••” in Password','masked'],['Click “Sign in”',''],['Navigate to /dashboard','']];
+const PH=3.15,sheetT=Kit.tex(760,960,(x,w,h)=>{x.fillStyle='#fbfdff';x.fillRect(0,0,w,h);x.fillStyle=INK;x.font='600 50px '+sans;x.fillText('Sign-in smoke test',54,98);x.font='500 30px '+sans;x.globalAlpha=.8;x.fillText('TC-142   Staging',54,146);x.globalAlpha=1;stepsT.forEach((s,i)=>{const y=236+i*132;x.fillStyle='#cfe9fb';x.fillRect(54,y-60,w-108,3);x.fillStyle=INK;x.font='600 40px '+sans;x.fillText(i+1,54,y+10);x.font='500 36px '+sans;x.fillText(s[0],108,y+10);x.fillStyle='#d5edfc';x.beginPath();x.roundRect(108,y+28,s[1]?148:98,38,19);x.fill();x.fillStyle=INK;x.font='600 24px '+sans;x.fillText(s[1]||'Pass',126,y+56)})});
+const sheetG=new T.PlaneGeometry(2.5,PH,1,48),sheet=new T.Mesh(sheetG,new T.MeshBasicMaterial({map:sheetT,side:T.DoubleSide,toneMapped:false}));sheet.castShadow=true;R.add(at(sheet,0,1.42,-1.02));
+function feed(e){const p=sheetG.attributes.position;for(let i=0;i<p.count;i++){const s=1-Math.floor(i/2)/48,d=Math.max(0,e*PH-(1-s)*PH),k=.13,a=d*k;p.setY(i,Math.sin(a)/k);p.setZ(i,-(1-Math.cos(a))/k)}p.needsUpdate=true;sheetG.computeVertexNormals();sheet.visible=e>.01}
+let recT=-1,out=.99,outGoal=.99;
+function record(){recT=0;recN=0;outGoal=0;out=Math.min(out,.4);scr.tex.redraw();$('rec').disabled=true;$('recS').textContent='Recording. Every action becomes a step.';wake()}
+$('rec').onclick=record;
+function tickR(dt){if(recT>=0){recT+=dt;const n=clamp(Math.floor((recT-.35)/.75),0,6);if(n!==recN){recN=n;scr.tex.redraw();outGoal=n>5?1:n?.16+n*.165:0;if(n===3)$('recS').textContent='The password is masked before it is saved.';if(n===6){recT=-1;$('rec').disabled=false;$('rec').textContent='Record again';$('recS').textContent='Five steps, ready to hand to a developer or an auditor.'}}}
+  const pressed=recT>=0&&recT<.3;btn.position.y=damp(btn.position.y,pressed?.05:.12,22,dt);out=damp(out,outGoal,recT>=0?9:5,dt);feed(out)}
+
+// ---- 2. Press ----
+const P=G[1].spin,pb=add(P,Kit.wedge(4.35,.36,2.05,2.6,.2,shell)),bed=pb.slope;
+add(bed,at(Kit.box(4.05,.06,2.72,.03,Kit.mat('#b9e0f9',{roughness:.7})),0,0,0));
+add(bed,at(Kit.box(1.44,.5,2.84,.2,shell,6),0,.26,0));add(bed,at(Kit.box(1.12,.05,2.5,.02,trim),0,.505,0));
+[-1,1].forEach(s=>add(bed,at(Kit.box(.03,.1,2.2,.01,slotM),s*.715,.09,0)));
+const knob=add(bed,at(Kit.cyl(.27,.28,.16,ctrl),0,.58,.72));
+const plate=add(bed,at(label(.95,.95,(x,w,h)=>{x.strokeStyle=INK;x.lineWidth=30;x.lineCap=x.lineJoin='round';x.beginPath();x.moveTo(190,150);x.lineTo(90,256);x.lineTo(190,362);x.moveTo(322,150);x.lineTo(422,256);x.lineTo(322,362);x.stroke()}),0,.535,-.35));plate.rotation.x=-Math.PI/2;
+const card=(lines,head)=>{const g=new T.Group(),b=Kit.box(1.26,.035,2.06,.015,trim),l=label(1.22,2.02,(x,w,h)=>{x.fillStyle='#fdfeff';x.beginPath();x.roundRect(0,0,w,h,20);x.fill();x.fillStyle='#d5edfc';x.beginPath();x.roundRect(28,28,x.measureText(head).width*0+head.length*21+40,58,29);x.fill();x.fillStyle=INK;x.font='600 34px '+sans;x.fillText(head,48,69);x.font='500 31px '+mono;lines.forEach((t,i)=>x.fillText(t,34,170+i*68))},600);l.rotation.x=-Math.PI/2;l.position.y=.02;g.add(b,l);bed.add(g);return g};
+const cin=card(['curl -X POST \\','"https://api.example','.com/users" \\','-H "Content-Type:','  application/json" \\','-H "Authorization:','  Bearer token123" \\','-d \'{"name":','  "John Doe",','  "age":30}\''],'cURL');
+const cout=card(['@Test','public void','testApiRequest() {','  given()','   .header(…)','   .body(payload)','  .when()','   .post("/users")','  .then()','   .statusCode(201);','}'],'ApiTest.java');
+let pT=9;const X=1.38;
+function tickP(dt){pT=Math.min(9,pT+dt);const a=smooth(pT,.15,1.25),b=smooth(pT,1.9,3.1),back=smooth(pT,3.6,4.4);
+  cin.position.set(lerp(-X,0,a),.06,0);cin.scale.setScalar(a>.995&&back<=0?.001:1);if(back>0){cin.position.set(-X,.06+(1-back)*.9,0);cin.scale.setScalar(Math.max(back,.001))}
+  cout.position.set(lerp(0,X,b),.06,0);cout.visible=b>.002;if(pT<1.9&&pT>0){cout.visible=pT<.35;cout.position.set(X+pT*1.2,.06,0);cout.scale.setScalar(Math.max(1-pT/.35,.001))}else cout.scale.setScalar(1);
+  knob.rotation.y+=pT>1&&pT<2.1?dt*9:0;knob.position.y=.58-(pT>1&&pT<2.1?.05:0);if(pT>3.1&&$('press').disabled){$('press').disabled=false;$('press').textContent='Feed another';$('pressS').textContent='A test you can run, not a snippet to finish.'}}
+$('press').onclick=()=>{pT=0;$('press').disabled=true;$('pressS').textContent='Reading method, headers and body.';wake()};
+
+// ---- 3. Switch ----
+const S=G[2].spin,modes=['Pass','Mock','Block','Delay'],said=['Requests reach the API and answers come back as normal.','SpliceTap answers by itself. The API is never called.','The call fails, so you can see your error screen.','The answer is held back, so you can see your loading state.'];let mode=0;
+add(S,at(Kit.box(4.5,.24,1.9,.11,trim),0,.13,0));
+const post=(x,t)=>{add(S,at(Kit.box(.84,1.36,1.2,.2,shell,6),x,.9,-.02));add(S,at(label(.62,.32,(c,w,h)=>{c.fillStyle='#f1f8fd';c.beginPath();c.roundRect(0,0,w,h,60);c.fill();c.fillStyle=INK;c.font='600 150px '+sans;c.textAlign='center';c.fillText(t,w/2,h/2+54)}),x,.9,.585))};post(-1.75,'App');post(1.75,'API');
+const mid=add(S,at(Kit.box(1.16,1.62,1.3,.24,shell,6),0,1.04,0));add(S,at(Kit.box(1.0,1.44,.08,.04,trim),0,1.04,.64));
+const face=(m,x,y,z)=>{m.rotation.x=Math.PI/2;return at(m,x,y,z)};
+[1.28,.72].forEach(y=>[-1,1].forEach(s=>{const r=Kit.cyl(.035,.035,.8,trim,16);r.rotation.z=Math.PI/2;add(S,at(r,s*.96,y,.12));[.6,1.32].forEach(e=>{const c=Kit.cyl(.16,.16,.05,trim,32);c.rotation.z=Math.PI/2;add(S,at(c,s*e,y,.12))})}));
+add(S,face(Kit.cyl(.33,.35,.1,shell),0,.98,.71));const dial=new T.Group();dial.position.set(0,.98,.8);S.add(dial);const dk=Kit.cyl(.26,.28,.16,ctrl);dk.rotation.x=Math.PI/2;dial.add(dk);const nib=Kit.box(.05,.2,.03,.012,trim);nib.position.set(0,.12,.085);dial.add(nib);
+const ms=add(S,at(label(.8,.26,(x,w,h)=>{x.fillStyle='#d5edfc';x.beginPath();x.roundRect(0,0,w,h,50);x.fill();x.fillStyle=INK;x.font='600 104px '+sans;x.textAlign='center';x.fillText(modes[mode],w/2,h/2+36)}),0,1.55,.685));
+add(S,at(label(.84,.84,(x,w,h)=>{x.fillStyle=INK;for(let i=0;i<4;i++){const a=(-135+i*90)*Math.PI/180;x.beginPath();x.arc(w/2+Math.sin(a+Math.PI/2)*0+Math.cos(a)*232,h/2+Math.sin(a)*232,13,0,7);x.fill()}}),0,.98,.683));
+const reqM=ctrl,resM=trim,balls=[...Array(6)].map((_,i)=>{const m=new T.Mesh(new T.SphereGeometry(.125,28,18),reqM);m.castShadow=true;S.add(m);return{m,t:-i*1.16,on:false,mode:0}});let clock=0;
+function tickS(dt){dial.rotation.z=damp(dial.rotation.z,[45,-45,-135,-225][mode]*Math.PI/180,10,dt);
+  balls.forEach(b=>{b.t+=dt;const c=7;if(b.t>c)b.t-=c;if(b.t<0){b.m.visible=false;return}if(b.t<.05)b.mode=mode;const sp=1.35,d=b.t*sp,k=b.mode;let x=0,y=1.2,vis=true,res=false,sc=1;
+    if(k===0||k===3){const hold=k===3?1.7:0,L=2.8;if(d<L)x=-1.4+d;else{const e=d-L-hold*sp*0-.2;const mid=1.4;let e2=e;if(k===3){if(e>mid)e2=e<mid+hold*sp?mid:e-hold*sp}x=1.4-e2;y=.66;res=true;if(e<0)vis=false;if(e2>2.8)vis=false}}
+    if(k===1){if(d<1.4)x=-1.4+d;else{const e=d-1.55;x=-e;y=.66;res=true;vis=e>0&&e<1.4}}
+    if(k===2){if(d<.68)x=-1.4+d;else{x=-.72;sc=1-smooth(d,.9,1.3);y=1.2;vis=sc>.02}}
+    b.m.visible=vis;b.m.position.set(x,y===1.2?1.28:.72,.12);b.m.scale.setScalar(Math.max(sc,.001));b.m.material=res?resM:reqM})}
+const segB=[...$('seg').children];function setMode(i){mode=i;segB.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('segS').textContent=said[i];ms.tex.redraw();balls.forEach((b,k)=>b.t=-k*1.16);wake()}segB.forEach((b,i)=>b.onclick=()=>setMode(i));
+
+// ---- 4. Empty stand ----
+const ghost=new T.Mesh(new T.RoundedBoxGeometry(2.3,1.5,1.7,6,.3),new T.MeshPhysicalMaterial({color:'#ffffff',transparent:true,opacity:.42,roughness:.12,clearcoat:1,depthWrite:false}));ghost.position.y=1.05;G[3].spin.add(ghost);
+const tag=label(1.3,.34,(x,w,h)=>{x.fillStyle='#fbfdff';x.beginPath();x.roundRect(0,0,w,h,h/2);x.fill();x.fillStyle=INK;x.font='600 62px '+sans;x.textAlign='center';x.fillText('Your tool',w/2,h/2+22)});tag.position.set(0,-.24,1.815);G[3].add(tag);tag.position.y=.2;
+['TestSnapper','cURLCraft','SpliceTap'].forEach((n,i)=>{const t=label(1.5,.34,(x,w,h)=>{x.fillStyle='#fbfdff';x.beginPath();x.roundRect(0,0,w,h,h/2);x.fill();x.fillStyle=INK;x.font='600 58px '+sans;x.textAlign='center';x.fillText(n,w/2,h/2+20)});t.position.set(0,.2,1.815);G[i].add(t)});
+
+// ---- stages ----
+const stages=[...document.querySelectorAll('.stage')].map(el=>({el,v:el.dataset.v,c:el.querySelector('canvas'),cam:new T.PerspectiveCamera(el.dataset.v==='all'?15:24,1,.5,200),yaw:0,goal:0,vis:false,w:0,h:0}));stages.forEach(s=>s.x=s.c.getContext('2d'));
+const dprMax=innerWidth<760?1.75:2;let dpr=Math.min(devicePixelRatio||1,dprMax),bw=0,bh=0;
+function layout(s){const w=s.el.clientWidth,h=s.el.clientHeight;if(w===s.w&&h===s.h&&s.d===dpr)return;s.w=w;s.h=h;s.d=dpr;s.c.width=w*dpr;s.c.height=h*dpr;s.cam.aspect=w/h;
+  const W=Math.max(bw,w*dpr|0),H=Math.max(bh,h*dpr|0);if(W!==bw||H!==bh){bw=W;bh=H;gl.setPixelRatio(1);gl.setSize(W,H,false)}}
+const slots={line:[[-8.1,0,0],[-2.7,0,0],[2.7,0,0],[8.1,0,0]],grid:[[-2.75,0,-3.6],[2.75,0,-3.6],[-2.75,0,3.2],[2.75,0,3.2]]};
+function frame(s,t){const a=s.w/s.h,c=s.cam;
+  if(s.v==='all'){const g=a<1.35?slots.grid:slots.line;G.forEach((o,i)=>{o.position.set(...g[i]);o.visible=true;o.spin.rotation.y=g===slots.line?-g[i][0]*.028+s.yaw*.5:s.yaw*.5});sun.target.position.set(0,0,0);
+    if(g===slots.grid){const d=Math.max(45/a,44);c.position.set(0,d*.5,d*.866);c.lookAt(0,1.1,.2)}else{const d=Math.max(84/a,27);c.position.set(0,d*.36,d*.94);c.lookAt(0,1.75,0)}
+  }else{const k=+s.v;G.forEach((o,i)=>{o.visible=i===k;o.position.set(0,0,0)});const d=k===3?15:Math.max(14.4,14.6/Math.min(a,1.2));c.position.set(0,d*.42,d*.92);c.lookAt(0,k===0?2.0:k===3?.95:1.15,0);G[k].rotation.y=0;G[k].spin.rotation.y=(k===3?0:-.3)+s.yaw+(Kit.reduce?0:Math.sin(t*.35)*.07)}
+  if(s.v==='all')G.forEach(o=>o.rotation.y=0);c.updateProjectionMatrix()}
+let raf=0,last=0,time=0,slow=0,n=0;
+function loop(now){raf=0;const on=stages.filter(s=>s.vis);if(!on.length||document.hidden){last=0;return}const real=last?(now-last)/1000:.016,dt=Math.min(real,.05);last=now;time+=dt;
+  tickR(dt);tickP(dt);tickS(Kit.reduce?.0:dt);if(Kit.reduce&&!balls[0].m.visible){balls.forEach((b,i)=>b.t=i*1.05+.4);tickS(0)}ghost.position.y=1.05+(Kit.reduce?0:Math.sin(time*.9)*.05);
+  for(const s of on){layout(s);if(!s.drag)s.goal=damp(s.goal,0,1.1,dt);s.yaw=damp(s.yaw,s.goal,9,dt);frame(s,time);const w=s.w*dpr|0,h=s.h*dpr|0;gl.setViewport(0,0,w,h);gl.setScissor(0,0,w,h);gl.setScissorTest(true);gl.clear();gl.render(scene,s.cam);s.x.clearRect(0,0,s.c.width,s.c.height);s.x.drawImage(glc,0,bh-h,w,h,0,0,s.c.width,s.c.height)}
+  if(++n>20){slow=slow*.92+real*.08;if(slow>.03&&n>70&&dpr>1){n=21;slow=.016;dpr=Math.max(1,dpr-.4)}}
+  raf=requestAnimationFrame(loop)}
+function wake(){if(!raf)raf=requestAnimationFrame(loop)}
+const io=new IntersectionObserver(e=>{e.forEach(x=>stages.find(s=>s.el===x.target).vis=x.isIntersecting);wake()},{rootMargin:'40px'});
+stages.forEach(s=>{io.observe(s.el);let x0=0,g0=0,moved=0;s.el.addEventListener('pointerdown',e=>{s.drag=true;x0=e.clientX;g0=s.goal;moved=0});
+  addEventListener('pointermove',e=>{if(s.drag){moved=Math.max(moved,Math.abs(e.clientX-x0));s.goal=clamp(g0+(e.clientX-x0)*.008,-1.1,1.1)}},{passive:true});const end=()=>{s.drag=false};addEventListener('pointerup',end);addEventListener('pointercancel',end);
+  s.el.addEventListener('click',()=>{if(moved>6)return;if(s.v==='0'&&!$('rec').disabled)record();if(s.v==='1'&&!$('press').disabled)$('press').click();if(s.v==='2')setMode((mode+1)%4)})});
+document.addEventListener('visibilitychange',wake);wake();
+// Run each machine once when it first comes into view
+if(!Kit.reduce){const once=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){once.unobserve(x.target);setTimeout(()=>$(x.target.dataset.v==='0'?'rec':'press').click(),500)}}),{threshold:.6});stages.filter(s=>s.v==='0'||s.v==='1').forEach(s=>once.observe(s.el))}
+}
+}
+</script></body></html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rack portfolio sample</title>
+<meta name="claude:search" content="Portfolio website sample for a test automation architect. Case studies stand in a 3D rack like records or index cards; scrolling flips each one forward to show the next, and the tabs work as a menu. Light blue, thick glossy panels.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+{{font:hanken}}
+{{base}}
+html{scroll-padding-top:70px}
+:root{--f:hanken;--bg:#b6e0fa;--ink:#48515a;--btn:#fff;--soft:#d6eefd;--mid:#9bd3f8;--line:#72bdec;--r:10px}
+h1,h2{font-weight:620;letter-spacing:-.035em}
+.nav{position:fixed;inset:0 0 auto;z-index:20}.nav .in{display:flex;align-items:center;gap:26px;height:70px;width:min(1320px,100% - 40px);margin-inline:auto}.nav{background:#b6e0faf2}.nav b{margin-right:auto;font-weight:680;font-size:18px}.nav a{text-decoration:none;font-weight:500;font-size:16px}.nav a:not(.btn):hover{text-decoration:underline}.nav .btn{font-weight:650;min-height:44px}
+@media(max-width:800px){.nav a:not(.btn){display:none}}
+.w{width:min(1320px,100% - 40px);margin-inline:auto}
+.deck{position:relative;height:900vh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(120% 90% at 34% 30%,#c9e9fc,#a5d8f9 58%,#8ccbf6)}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:pointer}.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{position:absolute;inset:0;pointer-events:none}.txt .w{height:100%;display:grid;grid-template-columns:1fr minmax(0,400px);align-items:center;padding-top:10px}
+.cards{grid-column:2;display:grid}.cards article{grid-area:1/1;align-self:center;opacity:0;visibility:hidden;transition:opacity .28s,visibility 0s .28s}.cards article.on{opacity:1;visibility:visible;transition:opacity .4s .12s}.cards article.on a{pointer-events:auto}
+.cards h1{font-size:clamp(44px,4.9vw,72px);line-height:1}.cards h2{font-size:clamp(36px,3.4vw,50px);line-height:1.04}.cards .kind{font-weight:600;margin-bottom:8px}.cards .lede,.cards .one{font-size:20px;line-height:1.45;margin-top:18px}.cards .more{margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.btn.alt{background:#ffffff80}.note{font-size:15px;margin-top:12px}
+.rail{position:absolute;left:0;right:0;bottom:0;pointer-events:auto;background:#a5d8f9;padding:8px 0 12px}.rail ul{display:flex;gap:4px;width:min(1320px,100% - 40px);margin-inline:auto}.rail li{flex:1}.rail button{width:100%;min-height:52px;border:0;background:none;text-align:left;font-size:15px;font-weight:550;padding:12px 4px 0;position:relative}.rail button:before{content:"";position:absolute;left:0;right:8px;top:4px;height:5px;border-radius:3px;background:#ffffff8c}.rail button[aria-current=true]{font-weight:700}.rail button[aria-current=true]:before{background:var(--ink)}
+section{padding:clamp(72px,9vw,136px) 0}section h2{font-size:clamp(36px,4.6vw,64px);line-height:1.02;max-width:17ch}.sub{font-size:20px;max-width:35em;margin-top:18px;line-height:1.5}
+h3{font-size:22px;font-weight:650;letter-spacing:-.018em;line-height:1.22}
+#offers{background:var(--mid)}.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:56px;background:var(--soft);border-radius:20px;overflow:hidden}.offers li{padding:36px 32px 48px}.offers li+li{border-left:2px solid var(--mid)}.offers h3{font-size:27px;letter-spacing:-.03em;line-height:1.12;margin-bottom:14px}
+#detail .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);margin-top:52px}#detail .cols>div{border-top:4px solid var(--ink);padding-top:20px}#detail li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45}#detail h3{margin-bottom:8px}
+#career{background:#a5d8f9}.career{margin-top:48px}.career li{display:grid;grid-template-columns:1fr 1.7fr;gap:10px 48px;padding:30px 0;border-top:1px solid #5fb1e6}.career li>p{grid-column:2}.career li>div{grid-column:2}.career .yrs{grid-row:1/3;font-size:clamp(28px,3vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1.05}.career h3{font-size:25px}.co{margin-top:3px}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:64px}.skills dt{font-weight:680;margin-bottom:6px}.skills dd{line-height:1.5}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}.recs figure{background:var(--soft);border-radius:16px;padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}.recs blockquote{font-size:20px;line-height:1.42}.recs span{display:block;font-size:16px}
+#contact{padding:0;position:relative}#contact .view{position:relative;height:min(800px,100svh)}#contact .txt a{pointer-events:auto}.foot{position:absolute;left:0;right:0;bottom:0;background:#a5d8f9;padding:16px 0}.foot .w2{width:min(1320px,100% - 40px);margin-inline:auto;display:flex;gap:8px 24px;flex-wrap:wrap}.foot span{margin-right:auto}
+@media(max-width:980px){.offers,#detail .cols,.recs{grid-template-columns:1fr}.offers li+li{border-left:0;border-top:2px solid var(--mid)}.skills{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.txt .w{grid-template-columns:1fr;align-items:end;padding:0;width:100%}.cards{grid-column:1}.cards article{align-self:start;min-height:0}.cards{height:max(46svh,330px);background:var(--bg);border-radius:22px 22px 0 0;padding:22px 20px 56px;box-shadow:0 -10px 40px #3b94d02e}.cards .more{display:none}.cards h1{font-size:clamp(38px,10.4vw,54px)}.cards h2{font-size:33px}.cards .lede,.cards .one{font-size:17px;margin-top:10px;line-height:1.42}.cards .kind{margin-bottom:4px;font-size:15px}.row{margin-top:16px}.note{font-size:14.5px;margin-top:8px}
+ .rail{padding:0 0 6px;background:var(--bg)}.rail button{font-size:0;min-height:44px;padding:0}.rail button:before{top:20px;right:2px}.rail button[aria-current=true]:before{height:7px;top:19px}
+ #contact .cards{height:auto;padding-bottom:104px}.foot{background:none}}
+@media(max-width:600px){body{font-size:16.5px}.career li{grid-template-columns:1fr}.career li>div,.career li>p{grid-column:1}.career .yrs{grid-row:auto}.offers li{padding:26px 24px 30px}}
+@media(max-width:460px){.skills{grid-template-columns:1fr;gap:18px}}
+.no3d .deck{height:auto}.no3d .deck .view{position:relative;height:auto;overflow:visible}.no3d .poster{position:static;height:auto;max-width:560px;margin:0 auto;padding-top:72px}.no3d .txt{position:static}.no3d .deck .cards{display:block;height:auto}.no3d .cards article{opacity:1;visibility:visible;margin:48px 0}.no3d .rail{display:none}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="in"><b>Nataraaj Shanmugam</b><a href="#offers">Services</a><a href="#detail">Tools</a><a href="#career">Career</a><a href="#words">Recommendations</a><a class="btn" href="#contact">Start a project</a></div></header>
+<main id="main">
+<div class="deck" id="deck"><div class="view" id="viewA"><canvas class="gl" id="gl" role="img" aria-label="A rack of upright panels, one for each case study"></canvas><img class="poster" src="{{poster}}" alt="A rack of upright panels">
+<div class="txt"><div class="w"><div class="cards" id="cards">
+<article><h1>See the work before the pitch.</h1><p class="lede">I’m Nataraaj, an SDET Architect. I build testing tools, frameworks and Claude-based test systems. Scroll to flip through.</p><p class="row"><a class="btn" href="#contact">Start a project</a></p></article>
+<article><p class="kind">Chrome extension</p><h2>TestSnapper</h2><p class="one">Record a UI test once. Get step-by-step documentation with screenshots.</p><p class="more">Passwords, card numbers and personal details are masked before saving. Nothing leaves your computer.</p><p class="row"><a class="btn" href="https://chromewebstore.google.com/detail/testsnapper/bmfadpkojaocmadfomifleaghfnipala" target="_blank" rel="noopener">Add to Chrome</a><a class="btn alt" href="{{gh}}/TestSnapper" target="_blank" rel="noopener">GitHub</a></p></article>
+<article><p class="kind">Web app</p><h2>cURLCraft Assured</h2><p class="one">Paste a cURL command, edit the request visually, and get REST Assured and TestNG test code.</p><p class="row"><a class="btn" href="https://curlcraftassured.vercel.app" target="_blank" rel="noopener">Open the app</a><a class="btn alt" href="{{gh}}/cURL-to-Code-Convertor-FrontEnd" target="_blank" rel="noopener">GitHub</a></p><p class="note">The backend sleeps when idle, so the first request can take a few minutes.</p></article>
+<article><p class="kind">Chrome extension</p><h2>SpliceTap</h2><p class="one">Mock, block, delay, redirect and rewrite any API call, right in your browser.</p><p class="more">Test empty, error and slow states, or build against an API that does not exist yet.</p><p class="row"><a class="btn" href="https://chromewebstore.google.com/detail/splicetap/fmchagcoihkdmocbfjfijlenagahogdg" target="_blank" rel="noopener">Add to Chrome</a><a class="btn alt" href="{{gh}}/SpliceTap" target="_blank" rel="noopener">GitHub</a></p></article>
+<article><p class="kind">Professional work</p><h2>A Claude system for test engineering</h2><p class="one">Plugins, skills and agents that write test cases, build automation, heal broken tests and review pull requests.</p><p class="more">Works across web, mobile and API. Described at a general level: no internal code, prompts or data are shown.</p></article>
+<article><p class="kind">How I work</p><h2>From a blank page to a clean handover</h2><p class="one">I start the system, shape it, stabilize it and hand it over with clear documentation. Then I move to the next challenge.</p></article>
+<article><p class="kind">Your project</p><h2>The next one has your name on it</h2><p class="one">Tell me what your team keeps testing by hand. I’ll reply with what I would build.</p><p class="row"><a class="btn" href="#contact">Start a project</a></p></article>
+</div></div></div>
+<nav class="rail" aria-label="Case studies"><ul id="rail"><li><button type="button">Intro</button></li><li><button type="button">TestSnapper</button></li><li><button type="button">cURLCraft</button></li><li><button type="button">SpliceTap</button></li><li><button type="button">Claude system</button></li><li><button type="button">How I work</button></li><li><button type="button">Your project</button></li></ul></nav></div></div>
+<section id="offers"><div class="w"><h2>What I can build for you</h2>{{offers}}</div></section>
+<section id="detail"><div class="w"><h2>How the three tools earn trust</h2><p class="sub">Tools that sit inside a browser have to be careful with what they see. These were built that way.</p><div class="cols">
+<div><h3>TestSnapper</h3><ul><li>No servers, no account, no analytics.</li><li>Screenshots are skipped while a sensitive field has focus.</li><li>A recording survives a browser restart.</li><li>Exports to Word, PDF, CSV, JSON or Markdown.</li></ul></div>
+<div><h3>cURLCraft Assured</h3><ul><li>Reads headers, parameters, JSON, XML and form bodies, auth and cookies.</li><li>Edit before generating, with undo and redo.</li><li>Writes a TestNG class, Lombok POJOs and a pom.xml.</li><li>Supports Java 8, 11, 17 and 21.</li></ul></div>
+<div><h3>SpliceTap</h3><ul><li>Rules and logs stay on your device.</li><li>Six rule types, with no proxy and no backend changes.</li><li>Capture a real response and turn it into a mock.</li><li>A pre-release review raised 57 findings: 53 fixed, 4 declined with reasons recorded.</li></ul></div></div></div></section>
+<section id="career"><div class="w"><h2>11+ years in test engineering</h2>{{career}}{{skills}}</div></section>
+<section id="words"><div class="w"><h2>What colleagues say</h2>{{recs}}</div></section>
+<section id="contact"><div class="view" id="viewB"><div class="txt"><div class="w"><div class="cards"><article class="on"><h2>Let’s fill the empty one.</h2><p class="one">Tell me what your team keeps testing by hand. I’ll reply with what I would build.</p><p class="row"><a class="btn" href="{{mailto}}">{{mail}}</a></p></article></div></div></div><div class="foot"><div class="w2"><span>Nataraaj Shanmugam, Bengaluru</span><a href="{{li}}" target="_blank" rel="noopener">LinkedIn</a><a href="{{gh}}" target="_blank" rel="noopener">GitHub</a></div></div></div></section>
+</main>
+{{three}}
+{{kit}}
+<script>
+{
+const {clamp,lerp,smooth,damp}=Kit,$=i=>document.getElementById(i),V=(x,y,z)=>new T.Vector3(x,y,z);
+const S=Kit.stage($('gl'),{fov:24,near:.5,far:120,envI:.6});
+if(S){
+const {scene,camera}=S,INK='#48515a',sans='hanken, system-ui, sans-serif';
+scene.add(new T.HemisphereLight('#ffffff','#86ccf6',.55));
+const sun=Kit.sun(scene,{x:-6,y:11,z:9,i:1.8,size:9,radius:6,far:40});
+const shots={ts:'{{img:ts-review}}',tp:'{{img:ts-popup}}',cc:'{{img:cc-editor}}',st:'{{img:st-devtools}}',sp:'{{img:st-popup}}'},im={};
+const W=4.6,H=3.1,TH=.16,GAPZ=.52,TW=1400,THp=Math.round(TW*(H-.2)/(W-.2));
+const base=(x,w,h,c='#e9f6fe')=>{x.fillStyle=c;x.beginPath();x.roundRect(0,0,w,h,44);x.fill()};
+const pic=(x,im,X,Y,w,h)=>{if(!im||!im.complete||!im.naturalWidth)return;const s=w/im.naturalWidth;x.save();x.beginPath();x.roundRect(X,Y,w,h,[22,22,0,0]);x.clip();x.fillStyle='#fff';x.fillRect(X,Y,w,h);x.drawImage(im,X,Y,w,im.naturalHeight*s);x.restore()};
+const T_=(x,s,X,Y,z,w=600,a='left')=>{x.fillStyle=INK;x.font=`${w} ${z}px ${sans}`;x.textAlign=a;x.fillText(s,X,Y)};
+const defs=[
+ {n:'TestSnapper',c:'#6bbcf3',f:(x,w,h)=>{base(x,w,h,'#cfeafc');pic(x,im.ts,80,72,w-160,h-72)},pop:'tp',pw:1.3,ph:1.62,px:1.72,py:-.52},
+ {n:'cURLCraft',c:'#7cc6f6',f:(x,w,h)=>{base(x,w,h,'#cfeafc');pic(x,im.cc,80,72,w-160,h-72)}},
+ {n:'SpliceTap',c:'#64b8f2',f:(x,w,h)=>{base(x,w,h,'#cfeafc');pic(x,im.st,80,72,w-160,h-72)},pop:'sp',pw:1.36,ph:1.62,px:1.72,py:-.52},
+ {n:'Claude system',c:'#86cbf7',f:(x,w,h)=>{base(x,w,h);[['4','plugins'],['12+','skills'],['30+','agents']].forEach((r,i)=>{const X=90+i*425;T_(x,r[0],X,400,230,620);T_(x,r[1],X+8,478,54,500)});x.fillStyle='#a5d8f9';x.fillRect(90,570,w-180,4);['Writes test cases','Builds automation','Heals broken tests','Reviews pull requests'].forEach((s,i)=>T_(x,s,96+(i%2)*625,662+(i>>1)*90,50,550))}},
+ {n:'How I work',c:'#6fbef4',f:(x,w,h)=>{base(x,w,h);['Start','Shape','Stabilize','Hand over'].forEach((s,i)=>{const y=70+i*200,X=90+i*150;x.fillStyle=['#bfe4fb','#a3d7f9','#86caf7','#69bcf3'][i];x.beginPath();x.roundRect(X,y,760,166,26);x.fill();T_(x,s,X+44,y+108,80,620)})}},
+ {n:'Your project',c:'#ffffff',f:(x,w,h)=>{base(x,w,h,'#f4fbff');x.strokeStyle='#7cc4f2';x.lineWidth=6;x.setLineDash([26,22]);x.beginPath();x.roundRect(70,70,w-140,h-140,30);x.stroke();x.setLineDash([]);T_(x,'Your project',w/2,h/2+34,104,600,'center')}}];
+const NS=defs.length;
+const basic=(tex)=>new T.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false});
+const texs=[];const mk=(w,h,d)=>{const t=Kit.tex(w,h,d);texs.push(t);return t};
+const slabs=defs.map((d,i)=>{const g=new T.Group();g.position.set(0,.34,-i*GAPZ);const m=Kit.mat(d.c,{roughness:.32,clearcoat:.6,clearcoatRoughness:.2});
+  const b=Kit.box(W,H,TH,.075,m,5);b.position.y=H/2;g.add(b);
+  const face=new T.Mesh(new T.PlaneGeometry(W-.2,H-.2),basic(mk(TW,THp,d.f)));face.position.set(0,H/2,TH/2+.004);g.add(face);
+  const tw=1.18,tx=-W/2+.72+(i%3)*1.36,tab=Kit.box(tw,.46,TH,.07,m,4);tab.position.set(tx,H+.1,0);g.add(tab);
+  const tl=new T.Mesh(new T.PlaneGeometry(tw-.08,.25),basic(mk(440,100,(x,w,h)=>T_(x,d.n,w/2,68,d.n.length>12?56:62,650,'center'))));tl.position.set(tx,H+.17,TH/2+.005);g.add(tl);
+  let pop=null;if(d.pop){pop=new T.Group();const pb=Kit.box(d.pw+.09,d.ph+.09,.07,.034,Kit.mat('#ffffff',{roughness:.35}),4);const pf=new T.Mesh(new T.PlaneGeometry(d.pw,d.ph),basic(mk(560,Math.round(560*d.ph/d.pw),(x,w,h)=>{x.fillStyle='#fff';x.beginPath();x.roundRect(0,0,w,h,18);x.fill();x.save();x.clip();const q=im[d.pop];if(q&&q.naturalWidth)x.drawImage(q,0,0,w,q.naturalHeight*w/q.naturalWidth);x.restore()})));pf.position.z=.038;pop.add(pb,pf);pop.position.set(d.px,H/2+d.py,.1);g.add(pop)}
+  scene.add(g);return{g,pop,d,ang:0}});
+Object.entries(shots).forEach(([k,u])=>{const q=new Image();im[k]=q;q.onload=()=>{texs.forEach(t=>t.redraw());S.wake()};q.src=u});
+// The rack: a low tray with side rails
+const rm=Kit.mat('#dff1fd',{roughness:.45}),L=NS*GAPZ+.75;
+const tray=Kit.box(W+.75,.3,L,.13,rm,5);tray.position.set(0,.15,-(NS-1)*GAPZ/2);scene.add(tray);
+[-1,1].forEach(s=>{const r=Kit.box(.16,.62,L,.07,rm,4);r.position.set(s*(W/2+.27),.42,-(NS-1)*GAPZ/2);scene.add(r)});
+for(let i=0;i<=NS;i++){const d=Kit.box(W+.4,.1,.1,.04,Kit.mat('#7cc6f6'),3);d.position.set(0,.31,GAPZ/2-i*GAPZ);scene.add(d)}
+const fl=new T.Mesh(new T.PlaneGeometry(90,90),new T.ShadowMaterial({color:'#2f8fd0',opacity:.27}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+
+// Scroll position: 0 intro, 1..6 = panel in front
+const deck=$('deck'),arts=[...$('cards').children],rail=[...$('rail').querySelectorAll('button')],PG=arts.length;
+let pos=0,goal=0,cur=-1,closing=false,first=true;
+const read=()=>{if(closing){goal=PG-1;return}goal=Kit.prog(deck)*(PG-1);const i=Math.round(goal);if(i!==cur){cur=i;arts.forEach((a,k)=>{a.classList.toggle('on',k===i);a.inert=k!==i});rail.forEach((b,k)=>b.setAttribute('aria-current',k===i))}};
+const jump=i=>{const r=deck.getBoundingClientRect();scrollTo({top:r.top+scrollY+(r.height-innerHeight)*i/(PG-1),behavior:Kit.reduce?'auto':'smooth'})};
+rail.forEach((b,i)=>b.onclick=()=>jump(i));
+const ray=new T.Raycaster();S.canvas.addEventListener('click',e=>{if(closing)return;const r=S.canvas.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const h=ray.intersectObjects(slabs.map(s=>s.g),true)[0];if(h){const i=slabs.findIndex(s=>{let o=h.object;while(o){if(o===s.g)return true;o=o.parent}});if(i>=0)jump(i+1)}});
+// Each panel holds still for the middle of its stretch, then tips forward and lands with a little weight
+const hold=x=>{const i=Math.floor(x),f=x-i;return i+smooth(f,.24,.8)};
+const cp=V(),ct=V(),A=V(),B=V();let ox=0,oy=0;
+S.tick=(dt,t)=>{read();pos=first||Kit.reduce?goal:damp(pos,goal,8,dt);if(Math.abs(pos-goal)<.0004)pos=goal;const p=hold(clamp(pos,0,PG-1)),k=p-1; // k = index of the front panel
+  slabs.forEach((s,i)=>{const f=clamp(k-i);const down=i>0?0:0,rest=Math.PI/2-.035-Math.min(i,5)*.03,e=f*f*(1.9-.9*f);let a=e*rest;if(f>.9)a-=Math.sin((f-.9)*10*Math.PI)*.02;
+    // a slight backward lean in the rack
+    s.g.rotation.x=lerp(-.085,a,Math.min(1,f*6));s.g.position.y=.34+Math.sin(Math.min(1,f)*Math.PI)*.0;
+    if(s.pop){const q=smooth(1-Math.abs(k-i)*1.7,.05,.8)*(k>=-.4?1:0);s.pop.position.z=lerp(.1,.62,q);s.pop.scale.setScalar(lerp(.001,1,Math.max(q,.0001)));s.pop.visible=q>.01}});
+  const po=S.w/S.h<.95||innerWidth<=860,in_=smooth(p,0,1),kk=Math.max(0,k),z=-kk*GAPZ;
+  const sway=Kit.reduce?0:Math.sin(t*.4)*.12;
+  if(po){const d=lerp(27,26.5,in_)*Math.max(.8,.5/(S.w/S.h));A.set(lerp(-15,-1.6,in_)+sway,lerp(13,4.4,in_),z+d*lerp(.86,1,in_));B.set(0,lerp(1.6,1.75,in_),z-lerp(1.3,0,in_))}
+  else{const d=lerp(14.4,14.6,in_)*Math.max(1,1.6/(S.w/S.h));A.set(lerp(-8.9,-2.4,in_)+sway,lerp(7.6,3.1,in_),z+d);B.set(0,lerp(1.55,1.72,in_),z-lerp(1.2,0,in_))}
+  const X=po?0:-.165,Y=po?-.185:-.005;
+  if(first||Kit.reduce){cp.copy(A);ct.copy(B)}else{const q=1-Math.exp(-6*dt);cp.lerp(A,q);ct.lerp(B,q)}
+  camera.position.copy(cp);camera.lookAt(ct);camera.setViewOffset(S.w,S.h,-X*S.w,-Y*S.h,S.w,S.h);
+  sun.position.set(-6,11,z+9);sun.target.position.set(0,0,z);first=false};
+S.busy=()=>!Kit.reduce;
+read();S.start();
+new IntersectionObserver(e=>{const on=e[0].isIntersecting;if(on===closing)return;closing=on;first=true;(on?$('viewB'):$('viewA')).prepend(S.canvas);S.w=0;S.wake()},{rootMargin:'10% 0px'}).observe($('contact'));
+}
+}
+</script></body></html>
